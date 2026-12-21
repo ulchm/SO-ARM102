@@ -6,3 +6,5 @@
 *.jpg binary
 *.mp4 binary
 *.gif binary
+*.sc binary
+*.3mf binary

@@ -1,0 +1,8 @@
+# Local app files, backups and output
+*.bak
+.~*.lock
+__pycache__/
+gcode/
+*_before-*
+# One-off scripts, already applied to the manual
+manual/chapters_*.py

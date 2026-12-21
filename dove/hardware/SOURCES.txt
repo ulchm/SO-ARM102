@@ -1,0 +1,4 @@
+M3x5x4 heat-set insert.step
+  From PrintersForAnts/Voron-Construct (MIT), Fasteners/M3/6 - Heatsets/M3 Threaded Insert.step
+  https://github.com/PrintersForAnts/Voron-Construct
+  Maker data (ruthex / CNC Kitchen "M3 Voron"): 5.0 OD, 4.25 tip, 4.0 long, 4.4 hole, 1.3 min wall

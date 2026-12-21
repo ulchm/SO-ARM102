@@ -1,0 +1,658 @@
+{
+ "Servo 2 to 3": {
+  "points": [
+   [
+    -14.5,
+    -26.05,
+    105
+   ],
+   [
+    -18.2,
+    -24.87,
+    105
+   ],
+   [
+    -18.62,
+    -15.68,
+    105
+   ],
+   [
+    -18.26,
+    -6.16,
+    103.2
+   ],
+   [
+    -15.06,
+    -0.6,
+    102.5
+   ],
+   [
+    15.06,
+    33.6,
+    97.5
+   ],
+   [
+    18.26,
+    39.16,
+    96.8
+   ],
+   [
+    18.62,
+    48.68,
+    95
+   ],
+   [
+    18.2,
+    57.87,
+    95
+   ],
+   [
+    14.5,
+    59.05,
+    95
+   ]
+  ],
+  "od": 1.5,
+  "color": "#2f7fd6",
+  "on": [
+   "DOVE lower arm:1",
+   "DOVE lower arm:1",
+   "DOVE lower arm:1",
+   "DOVE lower arm:1",
+   "DOVE lower arm:1",
+   "DOVE lower arm:1",
+   "DOVE lower arm:1",
+   "DOVE lower arm:1",
+   "DOVE lower arm:1",
+   "DOVE lower arm:1"
+  ]
+ },
+ "Servo 3 to 4": {
+  "points": [
+   [
+    14.5,
+    59.05,
+    105
+   ],
+   [
+    17.3,
+    58.6,
+    106
+   ],
+   [
+    17.2,
+    57.4,
+    109
+   ],
+   [
+    16.95,
+    56.7,
+    111.5
+   ],
+   [
+    15.4,
+    56.6,
+    113
+   ],
+   [
+    11.5,
+    57.4,
+    113.15
+   ],
+   [
+    8,
+    59.4,
+    113.2
+   ],
+   [
+    4.5,
+    62.2,
+    113.2
+   ],
+   [
+    4.2,
+    68,
+    113.6
+   ],
+   [
+    4.2,
+    76.5,
+    119.5
+   ],
+   [
+    3.8,
+    71,
+    128.5
+   ],
+   [
+    3,
+    50,
+    136
+   ],
+   [
+    2.5,
+    29,
+    138
+   ],
+   [
+    12,
+    -10,
+    135.5
+   ],
+   [
+    18.7,
+    -33.5,
+    129
+   ],
+   [
+    18.9,
+    -44.8,
+    128.2
+   ],
+   [
+    15.6,
+    -49,
+    128.1
+   ],
+   [
+    11,
+    -49,
+    128.1
+   ]
+  ],
+  "od": 1.5,
+  "color": "#2f7fd6",
+  "on": [
+   "DOVE lower arm:1",
+   "DOVE lower arm:1",
+   "DOVE lower arm:1",
+   "DOVE lower arm:1",
+   "DOVE lower arm:1",
+   "DOVE lower arm:1",
+   "DOVE lower arm:1",
+   "DOVE lower arm:1",
+   "DOVE lower arm:1",
+   "DOVE upper arm:1",
+   "DOVE upper arm:1",
+   "DOVE upper arm:1",
+   "DOVE upper arm:1",
+   "DOVE upper arm:1",
+   "DOVE upper arm:1",
+   "DOVE upper arm:1",
+   "DOVE upper arm:1",
+   "DOVE upper arm:1"
+  ]
+ },
+ "Servo 4 to 5": {
+  "points": [
+   [
+    15.6,
+    -49,
+    138
+   ],
+   [
+    17.7,
+    -48.2,
+    141.8
+   ],
+   [
+    17.1,
+    -47.7,
+    145.9
+   ],
+   [
+    14.3,
+    -47.7,
+    146.6
+   ],
+   [
+    9.6,
+    -47.7,
+    146.4
+   ],
+   [
+    5.5,
+    -52.5,
+    150.5
+   ],
+   [
+    6.5,
+    -66,
+    155
+   ],
+   [
+    11,
+    -75,
+    150.5
+   ],
+   [
+    14,
+    -79,
+    144
+   ],
+   [
+    14,
+    -81,
+    138.6
+   ],
+   [
+    14,
+    -88,
+    138
+   ]
+  ],
+  "od": 1.5,
+  "color": "#2f7fd6",
+  "on": [
+   "DOVE upper arm:1",
+   "DOVE upper arm:1",
+   "DOVE upper arm:1",
+   "DOVE upper arm:1",
+   "DOVE upper arm:1",
+   "DOVE upper arm:1",
+   "DOVE wrist:1",
+   "DOVE wrist:1",
+   "DOVE wrist:1",
+   "DOVE wrist:1",
+   "DOVE wrist:1"
+  ]
+ },
+ "Servo 5 to 6": {
+  "points": [
+   [
+    14,
+    -88,
+    128.1
+   ],
+   [
+    14.2,
+    -82,
+    128.1
+   ],
+   [
+    17.4,
+    -79.6,
+    129.8
+   ],
+   [
+    18.2,
+    -78.6,
+    138
+   ],
+   [
+    17,
+    -78.6,
+    148
+   ],
+   [
+    13,
+    -86,
+    158.5
+   ],
+   [
+    8.95,
+    -104.2,
+    162.4
+   ],
+   [
+    5.95,
+    -120.2,
+    157.4
+   ],
+   [
+    4.95,
+    -126.2,
+    149.4
+   ],
+   [
+    4.95,
+    -128.7,
+    147.4
+   ],
+   [
+    4.95,
+    -137,
+    147.1
+   ]
+  ],
+  "od": 1.5,
+  "color": "#2f7fd6",
+  "on": [
+   "DOVE wrist:1",
+   "DOVE wrist:1",
+   "DOVE wrist:1",
+   "DOVE wrist:1",
+   "DOVE wrist:1",
+   "DOVE wrist:1",
+   "DOVE wrist:1",
+   "DOVE camera mount:1",
+   "DOVE camera mount:1",
+   "DOVE camera mount:1",
+   "DOVE gripper:1"
+  ]
+ },
+ "Camera cable": {
+  "points": [
+   [
+    -6.8,
+    -147,
+    180.55
+   ],
+   [
+    -6.45,
+    -144.8,
+    177.35
+   ],
+   [
+    -4.05,
+    -139.7,
+    178.55
+   ],
+   [
+    -1.05,
+    -133.2,
+    181.35
+   ],
+   [
+    0,
+    -126.2,
+    183.35
+   ],
+   [
+    0,
+    -116.2,
+    179.35
+   ],
+   [
+    0,
+    -102.2,
+    170.35
+   ],
+   [
+    0,
+    -82.2,
+    164.4
+   ],
+   [
+    0,
+    -68,
+    162
+   ],
+   [
+    0,
+    -54.2,
+    157.5
+   ],
+   [
+    0,
+    -38,
+    152.7
+   ],
+   [
+    0,
+    -10,
+    151.1
+   ],
+   [
+    0,
+    21,
+    151.1
+   ],
+   [
+    0,
+    46,
+    151.1
+   ],
+   [
+    0,
+    60,
+    150.6
+   ]
+  ],
+  "od": 3.0,
+  "color": "#1b1b1d",
+  "on": [
+   "DOVE camera mount:1",
+   "DOVE camera mount:1",
+   "DOVE camera mount:1",
+   "DOVE camera mount:1",
+   "DOVE camera mount:1",
+   "DOVE wrist:1",
+   "DOVE wrist:1",
+   "DOVE wrist:1",
+   "DOVE upper arm:1",
+   "DOVE upper arm:1",
+   "DOVE upper arm:1",
+   "DOVE upper arm:1",
+   "DOVE upper arm:1",
+   "DOVE upper arm:1",
+   "DOVE upper arm:1"
+  ]
+ },
+ "Servo 1 to 2": {
+  "points": [
+   [
+    -4.95,
+    13.95,
+    58.6
+   ],
+   [
+    -4.95,
+    13.6,
+    65
+   ],
+   [
+    -4.8,
+    7,
+    69.8
+   ],
+   [
+    -4.3,
+    -5,
+    70.2
+   ],
+   [
+    -3.6,
+    -13.6,
+    69.3
+   ],
+   [
+    -3.2,
+    -16.2,
+    62.8
+   ],
+   [
+    -4,
+    -17,
+    50
+   ],
+   [
+    -5,
+    -20.5,
+    39.5
+   ],
+   [
+    -1,
+    -26,
+    36.2
+   ],
+   [
+    4,
+    -31.5,
+    40
+   ],
+   [
+    5,
+    -34,
+    55
+   ],
+   [
+    4,
+    -34.3,
+    72
+   ],
+   [
+    1,
+    -33.2,
+    83.2
+   ],
+   [
+    -4.5,
+    -29.2,
+    86.8
+   ],
+   [
+    -8,
+    -26.4,
+    86.8
+   ],
+   [
+    -11.5,
+    -24.4,
+    86.85
+   ],
+   [
+    -15.4,
+    -23.6,
+    87
+   ],
+   [
+    -16.95,
+    -23.7,
+    88.5
+   ],
+   [
+    -17.2,
+    -24.4,
+    91
+   ],
+   [
+    -17.3,
+    -25.6,
+    94
+   ],
+   [
+    -14.5,
+    -26.05,
+    95
+   ]
+  ],
+  "od": 1.5,
+  "color": "#2f7fd6",
+  "on": [
+   "DOVE base:1",
+   "DOVE base:1",
+   "DOVE base:1",
+   "DOVE base:1",
+   "DOVE base:1",
+   "DOVE base:1",
+   "DOVE base:1",
+   "DOVE base:1",
+   "DOVE base:1",
+   "DOVE base:1",
+   "DOVE base:1",
+   "DOVE base:1",
+   "DOVE base:1",
+   "DOVE lower arm:1",
+   "DOVE lower arm:1",
+   "DOVE lower arm:1",
+   "DOVE lower arm:1",
+   "DOVE lower arm:1",
+   "DOVE lower arm:1",
+   "DOVE lower arm:1",
+   "DOVE lower arm:1"
+  ]
+ },
+ "Board to servo 1": {
+  "points": [
+   [
+    -13.75,
+    76.6,
+    46.45
+   ],
+   [
+    -12.6,
+    82.8,
+    46.6
+   ],
+   [
+    -3.5,
+    81.8,
+    51
+   ],
+   [
+    -0.3,
+    80,
+    56.5
+   ],
+   [
+    -0.2,
+    79,
+    62
+   ],
+   [
+    -14,
+    73,
+    73
+   ],
+   [
+    -40,
+    66,
+    62
+   ],
+   [
+    -54,
+    62,
+    36
+   ],
+   [
+    -36,
+    58,
+    18
+   ],
+   [
+    -14,
+    54,
+    38
+   ],
+   [
+    -0.3,
+    46.5,
+    65
+   ],
+   [
+    0.2,
+    37.5,
+    70
+   ],
+   [
+    4.4,
+    18.5,
+    68.5
+   ],
+   [
+    5,
+    13.95,
+    58.6
+   ]
+  ],
+  "od": 1.5,
+  "color": "#2f7fd6",
+  "on": [
+   "DOVE board holder:1",
+   "DOVE board holder:1",
+   "DOVE board holder:1",
+   "DOVE board holder:1",
+   "DOVE board holder:1",
+   "DOVE board holder:1",
+   "DOVE board holder:1",
+   "DOVE board holder:1",
+   "DOVE base:1",
+   "DOVE base:1",
+   "DOVE base:1",
+   "DOVE base:1",
+   "DOVE base:1",
+   "DOVE base:1"
+  ]
+ }
+}

@@ -48,3 +48,27 @@ SPDX-License-Identifier = "Apache-2.0"
 path = "models/stl/test/Gripper test plate star holes 6.0-6.3.STL"
 SPDX-FileCopyrightText = "Copyright (c) 2025 Robonine"
 SPDX-License-Identifier = "CERN-OHL-P-2.0"
+
+# Dove arm (this fork): manual, pictures and text.
+[[annotations]]
+path = ["dove/**", ".github/README.md"]
+SPDX-FileCopyrightText = ["Copyright (c) 2026 ulchm", "Copyright (c) 2026 Robonine"]
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# Dove arm: hardware. Modified from SO-ARM 102, see dove/README.md.
+[[annotations]]
+path = ["dove/**.sc", "dove/**.step", "dove/**.stl", "dove/**.3mf", "dove/manual/site/parts.json", "dove/wires/**.json"]
+SPDX-FileCopyrightText = ["Copyright (c) 2026 ulchm", "Copyright (c) 2026 Robonine"]
+SPDX-License-Identifier = "CERN-OHL-P-2.0"
+
+# Dove arm: scripts.
+[[annotations]]
+path = ["dove/**.py", "dove/**.sh", "dove/**.config", "dove/.gitignore"]
+SPDX-FileCopyrightText = "Copyright (c) 2026 ulchm"
+SPDX-License-Identifier = "Apache-2.0"
+
+# Heat-set insert model from PrintersForAnts/Voron-Construct.
+[[annotations]]
+path = "dove/hardware/**.step"
+SPDX-FileCopyrightText = "Copyright (c) 2025 3D Printers for Ants"
+SPDX-License-Identifier = "MIT"

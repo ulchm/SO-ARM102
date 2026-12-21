@@ -1,0 +1,68 @@
+# Dove arm
+
+![The Dove arm: white printed parts, a dove on the tower, a camera and a parallel gripper](images/dove-arm.webp)
+
+A redesign of the follower arm from Robonine's [SO-ARM 102](https://github.com/roboninecom/SO-ARM102). The servos, joint layout and reach stay the same. The printed parts are drawn again for a different way of printing and assembling them.
+
+**Status: not test-built yet.** Every part is drawn and checked against the others in the 3D model. Only the camera mount has been printed and test-fitted. Fits, wire slack and strength on a real arm are still to be proven.
+
+## What is different
+
+- **Heat-set inserts** (Voron size, M3 x 5 x 4) instead of nuts in slots.
+- **Button head screws** in place of the countersunk ones.
+- **No supports and no brims.** Parts are split or shaped so they print flat.
+- **Drop-in servo pockets.** The screws hold the servos, not a press fit.
+- **New gripper** with screwed rod caps and TPU pads that can be swapped.
+- **New camera mount** for the InnoMaker U20CAM-1080P board.
+- **Wire routes** drawn in the model, with slots for zip ties.
+- **A dove** on each side of the tower.
+
+## Folders
+
+| Folder | What is in it |
+|---|---|
+| `base`, `lower-arm`, `upper-arm`, `wrist`, `gripper`, `camera-mount`, `board-holder` | One part group each: the SolidCraft design (`.sc`), a STEP file and print-ready STLs |
+| `dove-assembly.sc` | The whole arm put together |
+| `stock-assembly.sc` | The original arm, for comparison |
+| `robo-arm-dove.3mf` | OrcaSlicer project with all ten plates |
+| `manual` | The assembly manual with 3D pictures. Run `python3 -m http.server` in `manual/site` and open it in a browser. |
+| `wires` | Wire routes and a script that measures their clearance |
+| `tools` | Scripts that generate the parts and the slicer plates |
+
+## Hardware for one arm
+
+| Count | Part |
+|---:|---|
+| 47 | M3 heat-set insert, 5 mm wide, 4 mm long |
+| 55 | M3x10 button head screw |
+| 22 | M3x16 button head screw |
+| 2 | M3x8 button head screw |
+| 28 | M2x6 socket head screw |
+| 4 | M3x4 set screw |
+| 1 | Bearing 6812 |
+| 2 | Flanged bearing MF106ZZ |
+| 2 | Steel rod, 6 x 125 mm |
+
+The servos are the stock follower set: STS3235 for joints 1 and 4, STS3250 for 2 and 3, STS3215 (12 V) for 5 and 6. Horn screws and 2x6 screws come with the servos.
+
+## Printing
+
+Drawn for ASA-GF on a 0.4 mm nozzle with 0.2 mm layers.
+
+| Parts | Walls | Infill |
+|---|---:|---|
+| Upper and lower arm, elbow plates | 6 | 15 % gyroid |
+| Gear racks | 4 | 100 % |
+| Everything else | 4 | 40 % grid |
+
+Insert holes are drawn at 4.4 mm and come out near 4.0 mm in this material. The inserts still go in well.
+
+**Before you print the arms,** measure your servos across the screw pads. The arms are drawn for 32.0 mm and the lower arm has no room to spare.
+
+## Licence
+
+Same licences as the original project: hardware under CERN-OHL-P-2.0, scripts under Apache-2.0, the manual and pictures under CC-BY-4.0. `REUSE.toml` has the exact map.
+
+**Notice of modification (CERN-OHL-P-2.0, section 3.3):** in December 2026 the follower arm's printed parts were redrawn as described above, based on SO-ARM 102 by Robonine at commit `90b38ed`. The original design is Copyright (c) 2026 Robonine. This fork is not made or endorsed by Robonine.
+
+The insert model comes from [Voron-Construct](https://github.com/PrintersForAnts/Voron-Construct) (MIT).
