@@ -101,11 +101,24 @@ flex = lambda f: asm(load(f)).reshape(-1, 3, 3)
 for n, f, g in (('fhornR', 'fhorn', .05), ('fhscR', 'fhsc', .05)):
     T = flex(f); r = T[:, :, 2].mean(1) > 0
     out['mesh'][n] = pack(T[r].reshape(-1, 3), g); out['mesh'][n[:-1] + 'L'] = pack(T[~r].reshape(-1, 3), g)
+# the CAD servo has no output shaft, only a hole: draw its 25 teeth, so the driven side can be told from the plain stub on the plug side
+def spline(cx=69.3, cy=-17.3, z0=-12, z1=-17.4, n=100, hole=1.25):
+    a = np.arange(n) * 2 * math.pi / n; r = np.where(np.arange(n) % 4 < 2, 2.9, 2.5); T = []
+    ring = lambda q, z: np.c_[cx + q * np.cos(a), cy + q * np.sin(a), np.full(n, z)]
+    A, C, D, E = ring(r, z0), ring(r, z1), ring(np.full(n, hole), z1), ring(np.full(n, hole), z0)
+    for i in range(n):
+        j = (i + 1) % n
+        for p, q in ((A, C), (C, D), (D, E)): T += [p[i], q[i], q[j], p[i], q[j], p[j]]
+    return np.array(T)
+out['mesh']['fspline'] = pack(spline(), .02)
+def spl(face):       # the same teeth on a servo whose drive side faces -x: horn face at x = face, shaft at y -17.3, z 0
+    m = np.eye(4); m[:3, :3] = [[0, 0, 1], [0, 1, 0], [-1, 0, 0]]; m[:3, 3] = np.array([face, -17.3, 0]) - m[:3, :3] @ [69.3, -17.3, -19.2]; return m
+at['fspline5'] = ('fspline', spl(10.0)); at['fspline6'] = ('fspline', spl(-38.2))
 P = {k: np.array(v).T for k, v in json.load(open('mesh/servo_places.json')).items()}
 up = np.array([[1, 0, 0, 0], [0, 0, -1, 0], [0, 1, 0, 0], [0, 0, 0, 1.]])
 for k, o in (('2', '89'), ('3', '103')):
     m = B @ up @ P[o] @ np.linalg.inv(up @ P['115']) @ np.linalg.inv(B)
-    for n in ('fservo', 'fhornR', 'fhornL', 'fhscR', 'fhscL'): at[n + k] = (n, m)
+    for n in ('fservo', 'fspline', 'fhornR', 'fhornL', 'fhscR', 'fhscL'): at[n + k] = (n, m)
 out['wires'] = {k: np.round(wapp(np.array(w['points'], float)), 2).tolist() for k, w in json.load(open('../wires/wires.json')).items()}      # the same routes as the cables in the CAD
 for k, (n, m) in at.items(): out['at'][k] = [n, np.round(m, 6).T.ravel().tolist()]   # column-major
 json.dump(out, open('site/parts.json', 'w'), separators=(',', ':'))

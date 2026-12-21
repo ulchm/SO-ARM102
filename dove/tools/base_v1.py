@@ -127,6 +127,8 @@ for s, n, face, st in ((1, 'R', 19.3, 26.4), (-1, 'L', 18.1, 25.5)):
     cyl('Horn boss ' + n, H, [s * face, -40, 100], ax, 20, 23 - face, 'join')
     cone('Horn boss root ' + n, H, [s * 20, -40, 100], ax, 20, 22.4, 1.2)
     prism('Horn boss chamfer ' + n, H, [[80, s*(face-1)], [90.4, s*(face-1)], [91.4, s*face], [91.4 - (20.5 - face), s*20.5], [80, s*20.5]], ZX(-55), 30, 'cut')
+    # open groove from the shoulder up, so the lower arm slides in with its horn screw (R) and the servo's rear stub (L) in place
+    box('Horn slot ' + n, H, [min(s * 17, s * 21.2), -43.7, 100], [max(s * 17, s * 21.2), -36.3, 121], 'cut')
     cyl('Horn centre screw ' + n, H, [s * 17, -40, 100], ax, 7.4, 6); cyl('Horn centre ' + n, H, [s * 17, -40, 100], ax, 4, 20)
     for i, (y, z) in enumerate(((-33, 100), (-40, 107), (-47, 100), (-40, 93))):
         cyl(f'Shoulder screw {n}{i+1}', H, [s * 17, y, z], ax, CLR, 12); cyl(f'Shoulder head {n}{i+1}', H, [s * st, y, z], ax, HEAD, 9)
