@@ -52,7 +52,7 @@ for s, n in ((1, 'right'), (-1, 'left')):
     prism('Bottom flange ' + n, B, [[-57.7, 117], [46, 117], [46, 124.5], [-27.5, 124.5], [-27.5, 120.4], [-58.7, 120.4], [-58.7, 118]], 10, 17)
     bar = [[.1, 21], [5, 21], [10, 16], [17, 16], [17, 46], [.1, 46]]; boss = [[13.4, -2], [15.4, -4], [17, -4], [17, 7], [15.4, 7], [13.4, 5]]
     for k, a, b in (('top', 140, 149), ('bottom', 117, 126)): slab(f'Tie bar {k} {n}', B, bar, a, b); slab(f'Front boss {k} {n}', B, boss, a, b)
-    cyl('Wrist horn arc ' + n, B, *WF, 15, 21, 20.8)
+    cyl('Wrist horn arc ' + n, B, *WF, 15, 21, 22)      # the real horn is 19.85 across, the CAD one 19.2
     for y in SERVO[s]:
         for z in (122.805, 143.305): sunk(f'Servo screw {y:.0f} {z:.0f} {n}', B, y, z, FACE, 18, 15, 4.8, 2.8)
     for y, z in LAP: cyl(f'Lap insert {y} {z:.0f} {n}', B, y, z, 21, 14.6, INS)

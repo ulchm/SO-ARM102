@@ -42,7 +42,7 @@ for s, n in ((1, 'top'), (-1, 'bottom')):       # the wires leave between servo 
     prism(f'Wire exit {n} 2', [[59, z(12)], [59, z(14)], [80, z(14)], [80, z(12)]], YZ(-1), 15)
     prism(f'Wire edge {n}', [[z(10.4), 18.7], [z(11.2), 17.9], [z(10.4), 17.9]], ZX(52.6), 8)      # eased edges the ribbon bends over
 cmd('solid.chamfer', edges=[[8, 65, 114], [8, 65, 86]], distance=.5, name='Wire exit edges')
-for y, n in ((SH, 'shoulder'), (EL, 'elbow')): cyl(f'Horn clearance {n}', y, 100, -1, 21, 21.4)
+for y, n in ((SH, 'shoulder'), (EL, 'elbow')): cyl(f'Horn clearance {n}', y, 100, -1, 21, 22)      # the real horn is 19.85 across, the CAD one 19.2
 
 # ---- servo screws M2x6: pad 1.6 thick, 0.2 skin over the 2.4 deep head recess so it prints without support
 for y, ax in ((-31.7, SH), (-11, 0), (40.25, 0), (64.7, EL)):
