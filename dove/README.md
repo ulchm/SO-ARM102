@@ -4,7 +4,9 @@
 
 A redesign of the follower arm from Robonine's [SO-ARM 102](https://github.com/roboninecom/SO-ARM102). The servos, joint layout and reach stay the same. The printed parts are drawn again for a different way of printing and assembling them.
 
-**Status: not test-built yet.** Every part is drawn and checked against the others in the 3D model. Only the camera mount has been printed and test-fitted. Fits, wire slack and strength on a real arm are still to be proven.
+**[Live assembly instructions](https://claude.ai/artifact/ScXRMfkhV5rRRDY7zNgbyC)**: step by step, with 3D pictures. They change as parts are built and tested.
+
+**Status: the whole arm is not test-built yet.** Every part is drawn and checked against the others in the 3D model. Only the camera mount and a first version of the wrist have been printed and put together. Fits, wire slack and strength on a real arm are still to be proven.
 
 ## What is different
 
@@ -25,7 +27,7 @@ A redesign of the follower arm from Robonine's [SO-ARM 102](https://github.com/r
 | `dove-assembly.sc` | The whole arm put together |
 | `stock-assembly.sc` | The original arm, for comparison |
 | `robo-arm-dove.3mf` | OrcaSlicer project with all ten plates |
-| `manual` | The assembly manual with 3D pictures. Run `python3 -m http.server` in `manual/site` and open it in a browser. |
+| `manual` | Source of the [live assembly instructions](https://claude.ai/artifact/ScXRMfkhV5rRRDY7zNgbyC). To view it offline, run `python3 -m http.server` in `manual/site` and open it in a browser. |
 | `wires` | Wire routes and a script that measures their clearance |
 | `tools` | Scripts that generate the parts and the slicer plates |
 
