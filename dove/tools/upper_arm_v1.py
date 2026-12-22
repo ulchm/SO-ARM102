@@ -28,7 +28,7 @@ def side(s):
 rect = lambda y, z, a, b: [[y - a, z - b], [y + a, z - b], [y + a, z + b], [y - a, z + b]]
 def octo(y0, y1, z0, z1, c): return [[y0 + c, z0], [y1 - c, z0], [y1, z0 + c], [y1, z1 - c], [y1 - c, z1], [y0 + c, z1], [y0, z1 - c], [y0, z0 + c]]
 EL, WF = (73, 100), (-62.917, 133.055)
-INS, CLR, HEAD = 4.4, 3.4, 6.6          # insert hole, M3 clearance, M3 button head recess
+INS, CLR, HEAD = 4.8, 3.4, 6.6          # insert hole (the maker's 4.4 + 0.4, they print small), M3 clearance, M3 button head recess
 OUT, FACE = 31, 20                     # elbow plate's outer face; joint face between body and elbow plate
 LAP = [(1.5, 144.5), (1.5, 121.5), (42, 144.5), (42, 121.5)]      # M3x10, elbow plate to body
 TIE = [(23.5, 144.5), (34.5, 144.5), (23.5, 121.5), (34.5, 121.5)]      # M3x16, left half to right half
@@ -50,7 +50,7 @@ for s, n in ((1, 'right'), (-1, 'left')):
     prism('Web ' + n, B, BODY, 16.2, FACE, 'new')
     prism('Top flange ' + n, B, [[-58.7, 145.7], [-27.5, 145.7], [-27.5, 141.5], [46, 141.5], [46, 149], [-57.7, 149], [-58.7, 148]], 10, 17)
     prism('Bottom flange ' + n, B, [[-57.7, 117], [46, 117], [46, 124.5], [-27.5, 124.5], [-27.5, 120.4], [-58.7, 120.4], [-58.7, 118]], 10, 17)
-    bar = [[.1, 21], [5, 21], [10, 16], [17, 16], [17, 46], [.1, 46]]; boss = [[13.4, -2], [15.4, -4], [17, -4], [17, 7], [15.4, 7], [13.4, 5]]
+    bar = [[.1, 19.7], [6.3, 19.7], [10, 16], [17, 16], [17, 46], [.1, 46]]; boss = [[13.4, -2], [15.4, -4], [17, -4], [17, 7], [15.4, 7], [13.4, 5]]
     for k, a, b in (('top', 140, 149), ('bottom', 117, 126)): slab(f'Tie bar {k} {n}', B, bar, a, b); slab(f'Front boss {k} {n}', B, boss, a, b)
     cyl('Wrist horn arc ' + n, B, *WF, 15, 21, 22)      # the real horn is 19.85 across, the CAD one 19.2
     for y in SERVO[s]:
@@ -67,7 +67,7 @@ for s, n in ((1, 'right'), (-1, 'left')):
     prism('Middle window ' + n, B, octo(8.5, 36.5, 127.5, 138.5, 3), 15, 21, 'cut')
     slab('Zip slot top ' + n, B, [[4, 27.2], [6, 27.2], [6, 30.8], [4, 30.8]], 139, 150, 'cut')
     slab('Zip slot front ' + n, B, [[13, -13.8], [15, -13.8], [15, -10.2], [13, -10.2]], 143, 150, 'cut')
-    cmd('solid.chamfer', edges=[[s * 20, -58.7, 120.4], [s * 20, -58.7, 145.7], [s * 20, -20, 149], [s * 20, -20, 117], [s * 10, -36, 149], [s * 10, -36, 117], [s * 2.5, 21, 140], [s * 2.5, 21, 126], [s * 7, 46, 140], [s * 7, 46, 126]], distance=.8, name='Body edges ' + n)
+    cmd('solid.chamfer', edges=[[s * 20, -58.7, 120.4], [s * 20, -58.7, 145.7], [s * 20, -20, 149], [s * 20, -20, 117], [s * 10, -36, 149], [s * 10, -36, 117], [s * 2.5, 19.7, 140], [s * 2.5, 19.7, 126], [s * 7, 46, 140], [s * 7, 46, 126]], distance=.8, name='Body edges ' + n)
     # ---- elbow plate: lies on the body's face (|x| 20), steps back to |x| 21 beside the lower arm
     prism('Plate ' + n, P, PLATE, 21, OUT, 'new'); cyl('Elbow disc ' + n, P, *EL, 21, OUT, 2 * R, 'join')
     cmd('solid.fillet', edges=[[s * 25.3, Y1, 149]], radius=28, name='Plate back curve ' + n); cmd('solid.fillet', edges=[[s * 25.3, Y2, 117]], radius=18, name='Plate inner curve ' + n)

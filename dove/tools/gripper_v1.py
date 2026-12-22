@@ -24,7 +24,7 @@ def cyl(name, body, base, axis, d, h, op='cut'):
     p = dict(base=base, axis=axis, diameter=d, height=h, name=name, operation=op)
     p.update(dict(body_name=body) if op == 'new' else dict(targets=[body])); cmd('solid.cylinder', **p)
 Xp, Zp = [1, 0, 0], [0, 0, 1]
-INS, CLR = 4.4, 3.4     # insert hole, M3 clearance
+INS, CLR = 4.8, 3.4     # insert hole (the maker's 4.4 + 0.4, they print small), M3 clearance
 
 # ---- frame: flat back at Z 1 (the stock 1 mm servo recess is now the back face), prints as drawn
 F = 'Gripper frame'

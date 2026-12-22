@@ -33,7 +33,7 @@ prism('Dovetail slot', H, [[-9.65, 59], [-9.65, 60.5], [-10.75, 61.6], [-10.75, 
 cyl('Power plug hole', H, [17, 76.6, 47.3], Xp, 12, 4); box('USB plug opening', H, [17, 67.9, 18.2], [21, 75.9, 31.8])
 box('Servo wire slot', H, [-1.5, 72, 57], [1.5, 90, 62])
 for s, n in SIDES:
-    cyl(f'Clamp insert {n}', H, [s * SC[0], 62.8, SC[1]], Yp, 4.4, 7)
+    cyl(f'Clamp insert {n}', H, [s * SC[0], 62.8, SC[1]], Yp, 4.8, 7)      # the maker's 4.4 + 0.4: these holes print small
     cyl(f'Peg {n}', H, [s * 14, 67, 17.5], Yp, 2.1, 3.2, 'join'); cyl(f'Peg tip {n}', H, [s * 14, 70.2, 17.5], Yp, 1.5, .7, 'join')
     a, b = lohi(s, 11, 16); prism(f'Top lip {n}', H, [[68.75, 58.7], [68.75, 58.6], [71.75, 55.6], [72.6, 55.6], [72.6, 58.7]], YZ(a), 5, 'join')
     a, b = lohi(s, 2.6, 10.4)

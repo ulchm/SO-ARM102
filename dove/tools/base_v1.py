@@ -1,12 +1,12 @@
 """Builds the DOVE base v1 (base, base ring, horn washer, bottom ring, spacer ring, servo holder) as a SolidCraft command script.
 
-Usage: python3 base_v1.py OUT.json [--no-hardware] ; solidcraft-cli run OUT.json --save base-v1.sc --out base-v1.step
+Usage: python3 base_v1.py OUT.json [--no-hardware] [--washer-2.0] ; solidcraft-cli run OUT.json --save base-v1.sc --out base-v1.step
 Frame W, mm: x across the arm, y back, z up, z 0 = table, base rotation axis = z axis. The .sc goes into the assembly with the
 identity matrix. Stand still: base, base ring, washer (on servo 1's horn). Turn: bottom ring, spacer, servo holder, servo 1.
 Replaces SO102.02.010 to .060. The stock top plate is gone: its floor is part of the servo holder, its bearing shoulder is the spacer.
 The dove (custom/art/dove.json) is a pocket in both outer ear faces with a glued-in inlay; the pocket is 1.4 deep because the 1.2 inlay
 prints about 1.25 thick and needs room for glue. Print the inlays with the visible side down.
-Print: all as drawn (lowest face down) except the base ring, which prints upside down."""
+Print: all as drawn (lowest face down) except the base ring and the horn washer, which print upside down."""
 import json, math, os, sys
 C = []; HW = '--no-hardware' not in sys.argv
 def cmd(c, **p): C.append({'command': c, 'params': p})
@@ -29,7 +29,7 @@ def cyl(name, body, base, axis, d, h, op='cut'):
 def cone(name, body, base, axis, d1, d2, h, op='join'):
     cmd('solid.cone', base=base, axis=axis, radius=d1 / 2, top_radius=d2 / 2, height=h, name=name, operation=op, targets=[body])
 Xp, Xm, Zp = [1, 0, 0], [-1, 0, 0], [0, 0, 1]
-INS, CLR, HEAD = 4.4, 3.4, 6.6     # insert hole, M3 clearance, BHCS head recess
+INS, CLR, HEAD = 4.8, 3.4, 6.6     # insert hole (the maker's 4.4 + 0.4, they print small), M3 clearance, BHCS head recess
 pol = lambda r, a: (r * math.cos(math.radians(a)), r * math.sin(math.radians(a)))
 def seat(name, body, x, y, z0, z, head, hole, top):
     """Head recess from below (z0 to z) and hole up to top, with two bridging steps so it prints without a support or a skin."""
@@ -77,11 +77,17 @@ for a in HEX:
     x, y = pol(18.5, a + 30); cyl(f'Ring window {a}', K, [x, y, 14], Zp, 14, 12)
 for a in (0, 90, 180, 270):
     x, y = pol(7, a); cyl(f'Horn screw {a}', K, [x, y, 17], Zp, CLR, 9); cyl(f'Horn head {a}', K, [x, y, 17], Zp, HEAD, 3)   # seat z 20
+PEGS = [45, 225]                                         # the washer's pegs: hole 4.4 (prints about 4.0), peg 4.0
+for a in PEGS: x, y = pol(7, a); cyl(f'Washer peg hole {a}', K, [x, y, 21.4], Zp, 4.4, 5); cone(f'Washer peg mouth {a}', K, [x, y, 24.6], Zp, 4.4, 5.2, .4, 'cut')
 
 # ---- washer between horn (face at z 26.8) and base ring; the stock 2.0 mm washer overlaps the horn by 0.2
+# two pegs hold it on the ring with its screw holes in line; notches in the rim tell the sizes apart: one = 1.8, two = 2.0
+WT = 2.0 if '--washer-2.0' in sys.argv else 1.8
 W = 'Horn washer'
-cyl('Washer disc', W, [0, 0, 25], Zp, 19.7, 1.8, 'new'); cyl('Washer centre', W, [0, 0, 24], Zp, 7.4, 4)
+cyl('Washer disc', W, [0, 0, 25], Zp, 19.7, WT, 'new'); cyl('Washer centre', W, [0, 0, 24], Zp, 7.4, 4)
 for a in (0, 90, 180, 270): x, y = pol(7, a); cyl(f'Washer hole {a}', W, [x, y, 24], Zp, CLR, 4)
+for a in PEGS: x, y = pol(7, a); cyl(f'Washer peg {a}', W, [x, y, 22.8], Zp, 4, 2.4, 'join'); cone(f'Washer peg tip {a}', W, [x, y, 22], Zp, 3.2, 4, .8)
+for a in ([135] if WT < 1.9 else [127, 143]): x, y = pol(9.85, a); cyl(f'Washer size notch {a}', W, [x, y, 24], Zp, 2, 4)
 
 # ---- bottom ring: holds the outer race from below, carries the turn stop and three pins
 G = 'Bottom ring'

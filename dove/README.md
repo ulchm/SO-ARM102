@@ -6,7 +6,7 @@ A redesign of the follower arm from Robonine's [SO-ARM 102](https://github.com/r
 
 **[Live assembly instructions](https://claude.ai/artifact/ScXRMfkhV5rRRDY7zNgbyC)**: step by step, with 3D pictures. They change as parts are built and tested.
 
-**Status: the whole arm is not test-built yet.** Every part is drawn and checked against the others in the 3D model. Only the camera mount and a first version of the wrist have been printed and put together. Fits, wire slack and strength on a real arm are still to be proven.
+**Status: the whole arm is not test-built yet.** Every part is drawn and checked against the others in the 3D model. Only the camera mount and first versions of the base and the wrist have been printed and put together. The wider insert holes and the pegged horn washer have not been printed yet. Fits, wire slack and strength on a real arm are still to be proven.
 
 ## What is different
 
@@ -57,7 +57,7 @@ Drawn for ASA-GF on a 0.4 mm nozzle with 0.2 mm layers.
 | Gear racks | 4 | 100 % |
 | Everything else | 4 | 40 % grid |
 
-Insert holes are drawn at 4.4 mm and come out near 4.0 mm in this material. The inserts still go in well.
+Insert holes are drawn at 4.8 mm, because holes this size print about 0.4 mm small in this material. The first parts had 4.4 mm holes, and the inserts did not sit in them.
 
 **Before you print the arms,** measure your servos across the screw pads. The arms are drawn for 32.0 mm and the lower arm has no room to spare.
 
