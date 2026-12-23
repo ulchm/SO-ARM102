@@ -6,7 +6,7 @@ A redesign of the follower arm from Robonine's [SO-ARM 102](https://github.com/r
 
 **[Live assembly instructions](https://claude.ai/artifact/ScXRMfkhV5rRRDY7zNgbyC)**: step by step, with 3D pictures. They change as parts are built and tested.
 
-**Status: the whole arm is not test-built yet.** Every part is drawn and checked against the others in the 3D model. Only the camera mount and first versions of the base and the wrist have been printed and put together. The wider insert holes and the pegged horn washer have not been printed yet. Fits, wire slack and strength on a real arm are still to be proven.
+**Status: the whole arm is not test-built yet.** Every part is drawn and checked against the others in the 3D model. The base, lower arm and upper arm are built and have moved under power. The hand is not on the arm yet, and the new joint between the wrist and the gripper has not been printed. Fits, wire slack and strength on a real arm are still to be proven.
 
 ## What is different
 
@@ -15,7 +15,7 @@ A redesign of the follower arm from Robonine's [SO-ARM 102](https://github.com/r
 - **No supports and no brims.** Parts are split or shaped so they print flat.
 - **Drop-in servo pockets.** The screws hold the servos, not a press fit.
 - **New gripper** with screwed rod caps and TPU pads that can be swapped.
-- **New camera mount** for the InnoMaker U20CAM-1080P board.
+- **New camera mount** for the InnoMaker U20CAM-1080P board. The gripper has a plate of its own that screws to the camera arm from the sides.
 - **Wire routes** drawn in the model, with slots for zip ties.
 - **A dove** on each side of the tower.
 
@@ -26,19 +26,21 @@ A redesign of the follower arm from Robonine's [SO-ARM 102](https://github.com/r
 | `base`, `lower-arm`, `upper-arm`, `wrist`, `gripper`, `camera-mount`, `board-holder` | One part group each: the SolidCraft design (`.sc`), a STEP file and print-ready STLs |
 | `dove-assembly.sc` | The whole arm put together |
 | `stock-assembly.sc` | The original arm, for comparison |
-| `robo-arm-dove.3mf` | OrcaSlicer project with all ten plates |
+| `robo-arm-dove.3mf` | OrcaSlicer project with all eleven plates |
 | `manual` | Source of the [live assembly instructions](https://claude.ai/artifact/ScXRMfkhV5rRRDY7zNgbyC). To view it offline, run `python3 -m http.server` in `manual/site` and open it in a browser. |
 | `wires` | Wire routes and a script that measures their clearance |
 | `tools` | Scripts that generate the parts and the slicer plates |
+
+In `camera-mount`, print `camera-arm-v4.stl` and `gripper-plate.stl`. The older `camera-arm.stl` does not fit the new gripper joint.
 
 ## Hardware for one arm
 
 | Count | Part |
 |---:|---|
-| 47 | M3 heat-set insert, 5 mm wide, 4 mm long |
-| 55 | M3x10 button head screw |
+| 51 | M3 heat-set insert, 5 mm wide, 4 mm long |
+| 57 | M3x10 button head screw |
 | 22 | M3x16 button head screw |
-| 2 | M3x8 button head screw |
+| 4 | M3x8 button head screw |
 | 28 | M2x6 socket head screw |
 | 4 | M3x4 set screw |
 | 1 | Bearing 6812 |
@@ -54,7 +56,7 @@ Drawn for ASA-GF on a 0.4 mm nozzle with 0.2 mm layers.
 | Parts | Walls | Infill |
 |---|---:|---|
 | Upper and lower arm, elbow plates | 6 | 15 % gyroid |
-| Gear racks | 4 | 100 % |
+| Gear and gear racks | 4 | 100 % |
 | Everything else | 4 | 40 % grid |
 
 Insert holes are drawn at 4.8 mm, because holes this size print about 0.4 mm small in this material. The first parts had 4.4 mm holes, and the inserts did not sit in them.

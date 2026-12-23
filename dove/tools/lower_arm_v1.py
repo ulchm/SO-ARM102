@@ -32,16 +32,19 @@ box('Servo 2 pocket', [-1, -60, 100 - W], [IN, -4.55, 100 + W]); box('Servo 3 po
 prism('Wire bay', sym([[-1.6, 106.6], [6.6, 106.6], [11.8, 111.8], [21.2, 111.8], [26.4, 106.6], [34.6, 106.6]]), YZ(-1), IN + 1)
 box('Bulkhead opening', [-1, -5, 93.4], [IN, 38, 106.6])
 box('Servo 2 panel recess', [IN - 1, -45, 92.2], [17.5, -4.55, 107.8])
-# wires lie flat behind servo 3: 0.6 skin, 1.5 slot as stock, room for a 6 wide ribbon + 1 each side
-prism('Servo 3 wire recess', sym([[37, 107.8], [42.9, 107.8], [44.1, 109], [51, 109], [52.6, 110.6], [60.6, 110.6], [61.4, 109.8]]), YZ(IN - 1), 4.4)
+# wires of servo 3: open window over the plugs and the raised panel (4.0 deep at the plugs, 1.9 over the panel; the tower's ears
+# and the elbow plates pass 0.95 outside). It runs on to the wire bay, so the servo 2 to servo 3 wire can be pushed through and
+# plugged in from outside once the arm is closed. The real plug ends flush with the servo's back, so its three wires leave at x 16
+# and have to turn there: the closed 3.4 pocket of the first version was too shallow for that.
+prism('Servo 3 wire recess', sym([[37, 107.4], [43.5, 107.4], [45.5, 109.4], [51, 109.4], [52.2, 110.6], [60.6, 110.6], [61.4, 109.8]]), YZ(IN - 1), 4.4)
+prism('Servo 3 wire window', sym([[23.5, 104.1], [26, 106.6], [36, 106.6], [37.1, 105.5], [41, 105.5], [42.5, 107], [43.5, 107], [45.9, 109.4], [51, 109.4], [52.2, 110.6], [60.2, 110.6], [63, 107.8]]), YZ(IN - 1), 6)
 prism('Wire ramp', [[15, 30.9], [16, 30.9], [16.4, 31.9], [19.4, 34.9], [19.4, 38], [15, 38]], XY(93.4), 13.2)      # eased top edge
 prism('Servo 3 panel recess', sym([[42.9, 109.5], [47.5, 109.5], [52, 114], [60, 114], [61.4, 112.6]]), YZ(IN - 1), 3)
-for s, n in ((1, 'top'), (-1, 'bottom')):       # the wires leave between servo 3 and the wall, 1.6 mm gap
+for s, n in ((1, 'top'), (-1, 'bottom')):       # the wires leave between servo 3 and the wall, 2.45 mm gap
     z = lambda v: 100 + s * v
-    prism(f'Wire exit {n} 1', [[50, z(12)], [50.65, z(W)], [52, z(14)], [60, z(14)], [60, z(12)]], YZ(-1), 19)
-    prism(f'Wire exit {n} 2', [[59, z(12)], [59, z(14)], [80, z(14)], [80, z(12)]], YZ(-1), 15)
-    prism(f'Wire edge {n}', [[z(10.4), 18.7], [z(11.2), 17.9], [z(10.4), 17.9]], ZX(52.6), 8)      # eased edges the ribbon bends over
-cmd('solid.chamfer', edges=[[8, 65, 114], [8, 65, 86]], distance=.5, name='Wire exit edges')
+    prism(f'Wire exit {n} 1', [[z(10), 18.8], [z(13.6), 18.8], [z(14.8), 17.6], [z(14.8), -1], [z(12), -1], [z(12), 16], [z(10), 16]], ZX(51), 9.6)      # over the edge of the case
+    prism(f'Wire exit {n} 2', [[59, z(12)], [59, z(14.8)], [80, z(14.8)], [80, z(12)]], YZ(-1), 15)
+cmd('solid.chamfer', edges=[[8, 65, 114.8], [8, 65, 85.2]], distance=.5, name='Wire exit edges')
 for y, n in ((SH, 'shoulder'), (EL, 'elbow')): cyl(f'Horn clearance {n}', y, 100, -1, 21, 22)      # the real horn is 19.85 across, the CAD one 19.2
 
 # ---- servo screws M2x6: pad 1.6 thick, 0.2 skin over the 2.4 deep head recess so it prints without support

@@ -21,19 +21,19 @@ def box(name, body, a, b, op='cut'): cmd('solid.box', **op_(dict(corner=a, lengt
 def cyl(name, body, base, axis, d, h, op='cut'): cmd('solid.cylinder', **op_(dict(base=base, axis=axis, diameter=d, height=h), body, op, name))
 Xp, Yp = [1, 0, 0], [0, 1, 0]
 SIDES = ((1, 'R'), (-1, 'L')); lohi = lambda s, a, b: tuple(sorted((s * a, s * b)))
-SC = (14, 9)                             # clamp screw x, z
+SC = (11, 9)                             # clamp screw x, z: 6.6 from the side and bottom walls, room for a soldering iron
 
 # ---- holder
 H = 'Board holder'
 rrect('Case', H, 20, 0, 61, 7, 60, 88, 'new')
 cmd('solid.chamfer', edges=[[0, 60, 61], [0, 88, 61]], distance=1.2, name='Case edges')
 rrect('Cavity', H, 17.6, 2.4, 58.6, 4.6, 68.5, 90); rrect('Cap rebate', H, 18.4, 1.6, 59.4, 5.4, 86, 90)
-box('Pin relief', H, [-17.6, 63, 20.2], [17.6, 69, 51.5]); box('Pin relief middle', H, [-10.5, 63, 12], [10.5, 69, 58.6])
+box('Pin relief', H, [-17.6, 63, 20.2], [17.6, 69, 51.5]); box('Pin relief middle', H, [-10.5, 63, 13.6], [10.5, 69, 58.6])
 prism('Dovetail slot', H, [[-9.65, 59], [-9.65, 60.5], [-10.75, 61.6], [-10.75, 63], [10.75, 63], [10.75, 61.6], [9.65, 60.5], [9.65, 59]], XY(-1), 11)
 cyl('Power plug hole', H, [17, 76.6, 47.3], Xp, 12, 4); box('USB plug opening', H, [17, 67.9, 18.2], [21, 75.9, 31.8])
 box('Servo wire slot', H, [-1.5, 72, 57], [1.5, 90, 62])
 for s, n in SIDES:
-    cyl(f'Clamp insert {n}', H, [s * SC[0], 62.8, SC[1]], Yp, 4.8, 7)      # the maker's 4.4 + 0.4: these holes print small
+    cyl(f'Clamp insert {n}', H, [s * SC[0], 64, SC[1]], Yp, 4.8, 5.8)      # the maker's 4.4 + 0.4: these holes print small; 1 mm floor over the dovetail slot, 1.6 under the M3x8
     cyl(f'Peg {n}', H, [s * 14, 67, 17.5], Yp, 2.1, 3.2, 'join'); cyl(f'Peg tip {n}', H, [s * 14, 70.2, 17.5], Yp, 1.5, .7, 'join')
     a, b = lohi(s, 11, 16); prism(f'Top lip {n}', H, [[68.75, 58.7], [68.75, 58.6], [71.75, 55.6], [72.6, 55.6], [72.6, 58.7]], YZ(a), 5, 'join')
     a, b = lohi(s, 2.6, 10.4)
@@ -68,6 +68,6 @@ def put(comp, poses, make):
 STEP = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'hardware', 'M3x5x4 heat-set insert.step')); N = 'M3x5x4 heat-set insert'
 into = lambda x, y, z: [1, 0, 0, x, 0, 0, -1, y, 0, 1, 0, z]; out = lambda x, y, z: [1, 0, 0, x, 0, 0, 1, y, 0, -1, 0, z]   # local z along -y, +y
 put(N, [into(s * SC[0], 68.5, SC[1]) for s in (1, -1)], lambda: cmd('file.insert_step', path=STEP, name=N, link=False))
-S = 'M3x10 BHCS (ISO 7380)'
-put(S, [out(s * SC[0], 73.6, SC[1]) for s in (1, -1)], lambda: cmd('parts.insert', family='button_head_cap_screw', size='M3', length=10, point=[0, 0, 0], name=S))
+S = 'M3x8 BHCS (ISO 7380)'
+put(S, [out(s * SC[0], 73.6, SC[1]) for s in (1, -1)], lambda: cmd('parts.insert', family='button_head_cap_screw', size='M3', length=8, point=[0, 0, 0], name=S))
 json.dump({'commands': C}, open(sys.argv[1], 'w')); print(len(C), 'commands')

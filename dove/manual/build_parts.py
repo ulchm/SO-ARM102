@@ -37,12 +37,17 @@ XM = lambda *o: np.array([[0, 0, -1, o[0]], [-1, 0, 0, o[1]], [0, 1, 0, o[2]], [
 XP = lambda *o: np.array([[0, 0, 1, o[0]], [1, 0, 0, o[1]], [0, 1, 0, o[2]], [0, 0, 0, 1.]])         # pointing to +x
 first = dict(insert=IN(-15.162695, 50.262558, 21), m3x16=IN(-29.019102, 42.262558, 21), m3x10=XP(2, 37, 18))
 
+CAM, HAND = [-3.8, 0, 0], [-8.0, 0, 0]      # camera-arm-v4: the camera and the gripper sit this much further from the wrist than in the frame they were drawn in
+AHEAD = dict(plate=CAM, tray=CAM, clamp=CAM, board=CAM, plug=CAM, lensbase=CAM, lens=CAM, gservo=HAND, ghorn=HAND, m2=[-7.6, 0, 0])
+def ahead(m, d): return np.array([[1, 0, 0, d[0]], [0, 1, 0, d[1]], [0, 0, 1, d[2]], [0, 0, 0, 1.]]) @ m
+
 out = dict(mesh={}, at={})
 for n in ('arm plate tray clamp board plug lensbase lens insert m3x16 m3x10 '
-          'wristservo wristhorn wconn gservo ghorn fservo fhorn m2').split():
+          'wristservo wristhorn wconn gservo ghorn fservo fhorn m2 gplate').split():
     v = disc(load(n), 6) if n in ('ghorn', 'wristhorn') else load(n)
     if n in ('wristservo', 'wristhorn', 'wconn', 'gservo', 'ghorn', 'fservo', 'fhorn', 'm2'):   # assembly frame -> arm frame
         v = np.c_[v[:, 1] + 132.217, v[:, 2] - 150.35, v[:, 0] + .048]
+    if n in AHEAD: v = v + AHEAD[n]
     if n in first:
         m = np.linalg.inv(first[n]); v = v @ m[:3, :3].T + m[:3, 3]
     out['mesh'][n] = pack(v, .3 if n in ('wristservo', 'wristhorn', 'gservo', 'ghorn', 'fservo', 'fhorn', 'wconn') else .02)
@@ -51,6 +56,10 @@ at = dict(insertA1=('insert', first['insert']), insertA2=('insert', IN(-15.16269
           cam1=('m3x16', first['m3x16']), cam2=('m3x16', IN(-29.019102, 42.262558, -21)),
           joint1=('m3x10', first['m3x10']), joint2=('m3x10', XP(2, 37, -18)),
           **{f'horn{i+1}': ('m3x10', XM(2.35, y, z)) for i, (y, z) in enumerate([(-22.25, -4.95), (-22.25, 4.95), (-12.35, -4.95), (-12.35, 4.95)])})
+for k in ('insertA1', 'insertA2', 'insertB1', 'insertB2', 'cam1', 'cam2', 'joint1', 'joint2'): at[k] = (at[k][0], ahead(at[k][1], CAM))
+SIDE = lambda y, z, s: np.array([[s, 0, 0, -2.4], [0, 1, 0, y], [0, 0, s, z], [0, 0, 0, 1.]])      # pointing out along +-z
+for i, (s, y) in enumerate([(1, 13), (1, -16.5), (-1, 13), (-1, -16.5)]):          # gripper plate to camera arm, from the two sides
+    at[f'jins{i+1}'] = ('insert', SIDE(y, s * 17, -s)); at[f'jscr{i+1}'] = ('m3x10', SIDE(y, s * 21.25, s))
 # ---- wrist: drawn in its own frame, (69.3, -17.3, 0) away from the arm's
 for n, f in (('wristbody', 'w_body'), ('wristcover', 'w_cover')): out['mesh'][n] = pack(load(f) + [69.3, -17.3, 0], .02)
 W = np.eye(4); W[:3, 3] = 69.3, -17.3, 0; count = {}
@@ -60,12 +69,12 @@ for name, t in json.load(open('mesh/wrist_hardware.json')):       # column-major
 
 # ---- stock pieces exported in the assembly frame
 asm = lambda v: np.c_[v[:, 1] + 132.217, v[:, 2] - 150.35, v[:, 0] + .048]
-for n, f in (('gear', 'a_gear'), ('rods', 'a_rods'), ('s_gset', 'a_gset'), ('s_ghscrew', 'a_ghscrew'), ('s_gkit', 'a_gkit'), ('s_whscrew', 'a_whscrew')): out['mesh'][n] = pack(asm(load(f)), .05)
+for n, f in (('gear', 'a_gear'), ('rods', 'a_rods'), ('s_gset', 'a_gset'), ('s_ghscrew', 'a_ghscrew'), ('s_gkit', 'a_gkit'), ('s_whscrew', 'a_whscrew')): out['mesh'][n] = pack(asm(load(f)) + (HAND if n != 's_whscrew' else [0, 0, 0]), .05)
 k = asm(load('a_wkit')).reshape(-1, 3, 3); front = k[:, :, 0].mean(1) < 30          # heads moved onto the new wrist's seats
 out['mesh']['s_wkitf'] = pack(k[front].reshape(-1, 3) - [.6, 0, 0], .05); out['mesh']['s_wkitr'] = pack(k[~front].reshape(-1, 3) - [.8, 0, 0], .05)
 
 # ---- gripper: placements come from its generator, so the pictures follow the design
-A = np.array([[0, 0, -1, -34.0002], [0, 1, 0, -41.2974], [1, 0, 0, 0], [0, 0, 0, 1.]])       # gripper frame -> arm frame
+A = np.array([[0, 0, -1, -34.0002 + HAND[0]], [0, 1, 0, -41.2974], [1, 0, 0, 0], [0, 0, 0, 1.]])       # gripper frame -> arm frame
 app = lambda v: v @ A[:3, :3].T + A[:3, 3]
 for n, f in (('gframe', 'g_frame'), ('cap', 'g_cap'), ('jaw', 'g_jaw'), ('rack', 'g_rack'), ('washer', 'g_washer'), ('pad', 'g_pad'), ('bearing', 'g_bearing')): out['mesh'][n] = pack(app(load(f)), .02)
 out['mesh']['m3x8'] = pack(load('m3x8'), .02)
@@ -88,7 +97,7 @@ for n, f in (('ubodyR', 'u_bodyR'), ('ubodyL', 'u_bodyL'), ('uplateR', 'u_plateR
 half = np.array([[-1, 0, 0, 0], [0, -1, 0, 33], [0, 0, 1, 0], [0, 0, 0, 1.]])      # second lower arm half: turned 180 deg about z
 at['lhalf2'] = ('lhalf', B @ half @ np.linalg.inv(B) @ at['lhalf'][1])
 v = load('m2x6') - [18, -54.62, 122.81]; out['mesh']['m2x6'] = pack(np.c_[v[:, 1], v[:, 2], v[:, 0]], .02)      # head seat at the origin, head along z
-KIND = (('insert', 'ins', 'insert'), ('M3x10', 'm10_', 'm3x10'), ('M3x16', 'm16_', 'm3x16'), ('M2x6', 'm2_', 'm2x6'))
+KIND = (('insert', 'ins', 'insert'), ('M3x10', 'm10_', 'm3x10'), ('M3x8', 'm8_', 'm3x8'), ('M3x16', 'm16_', 'm3x16'), ('M2x6', 'm2_', 'm2x6'))
 for pre, f in (('u', 'upper_hardware'), ('l', 'lower_hardware'), ('b', 'board_hardware'), ('c', 'base_hardware')):
     for name, t in json.load(open(f'mesh/{f}.json')):
         for key, short_, mesh in KIND:
@@ -113,12 +122,19 @@ def spline(cx=69.3, cy=-17.3, z0=-12, z1=-17.4, n=100, hole=1.25):
 out['mesh']['fspline'] = pack(spline(), .02)
 def spl(face):       # the same teeth on a servo whose drive side faces -x: horn face at x = face, shaft at y -17.3, z 0
     m = np.eye(4); m[:3, :3] = [[0, 0, 1], [0, 1, 0], [-1, 0, 0]]; m[:3, 3] = np.array([face, -17.3, 0]) - m[:3, :3] @ [69.3, -17.3, -19.2]; return m
-at['fspline5'] = ('fspline', spl(10.0)); at['fspline6'] = ('fspline', spl(-38.2))
+at['fspline5'] = ('fspline', spl(10.0)); at['fspline6'] = ('fspline', spl(-38.2 + HAND[0]))
 P = {k: np.array(v).T for k, v in json.load(open('mesh/servo_places.json')).items()}
 up = np.array([[1, 0, 0, 0], [0, 0, -1, 0], [0, 1, 0, 0], [0, 0, 0, 1.]])
 for k, o in (('2', '89'), ('3', '103')):
     m = B @ up @ P[o] @ np.linalg.inv(up @ P['115']) @ np.linalg.inv(B)
     for n in ('fservo', 'fspline', 'fhornR', 'fhornL', 'fhscR', 'fhscL'): at[n + k] = (n, m)
+# the CAD horns sit at any angle on their shafts: turn each one so its holes meet the screws. Degrees about the horn's axis, centre in the arm frame
+def spin(n, ax, c, deg):
+    a = math.radians(deg); i, j = [k for k in range(3) if k != ax]; R = np.eye(4); R[i, i] = R[j, j] = math.cos(a); R[i, j] = -math.sin(a); R[j, i] = math.sin(a)
+    c = np.array([*c, 1.]); R[:3, 3] = (c - R @ c)[:3]; m, M = at.get(n, (n, np.eye(4))); at[n] = (m, R @ M)
+spin('wristhorn', 0, (0, -17.3, 0), 45)
+for n, deg in (('fhornR', -26), ('fhornR2', 26), ('fhornR3', 15.7), ('fhornL3', 41.7)):
+    spin(n, 2, (at.get(n, (0, np.eye(4)))[1] @ [69.3, -17.3, 0, 1])[:3], deg)
 out['wires'] = {k: np.round(wapp(np.array(w['points'], float)), 2).tolist() for k, w in json.load(open('../wires/wires.json')).items()}      # the same routes as the cables in the CAD
 for k, (n, m) in at.items(): out['at'][k] = [n, np.round(m, 6).T.ravel().tolist()]   # column-major
 json.dump(out, open('site/parts.json', 'w'), separators=(',', ':'))

@@ -13,6 +13,11 @@ def resample(p, on, step):
 for name, w in W.items():
     if w.get('draft') or (sys.argv[2:] and name not in sys.argv[2:]): continue
     r, on = resample(w['points'], w['on'], w.get('step', 4)); last = len(r) - 1
+    r = r.round(3); keep = [0]      # leave out points on a straight run: SolidCraft cannot round a corner of almost nothing
+    for i in range(1, last):
+        a, b = r[i] - r[keep[-1]], r[i + 1] - r[i]
+        if a @ b / np.linalg.norm(a) / np.linalg.norm(b) < np.cos(2e-3): keep.append(i)
+    keep.append(last); r = r[keep]; on = [on[i] for i in keep]; last = len(r) - 1
     def bend(i):         # largest radius that fits: each corner may use 45% of its two spans
         a, b = r[i] - r[i - 1], r[i + 1] - r[i]; t = np.arccos(np.clip(a @ b / np.linalg.norm(a) / np.linalg.norm(b), -1, 1))
         return {} if t < 1e-7 else dict(round=True, radius=round(float(min(40, .45 * min(np.linalg.norm(a), np.linalg.norm(b)) / np.tan(t / 2))), 3))
