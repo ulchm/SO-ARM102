@@ -37,7 +37,7 @@ box('Servo 2 panel recess', [IN - 1, -45, 92.2], [17.5, -4.55, 107.8])
 # plugged in from outside once the arm is closed. The real plug ends flush with the servo's back, so its three wires leave at x 16
 # and have to turn there: the closed 3.4 pocket of the first version was too shallow for that.
 prism('Servo 3 wire recess', sym([[37, 107.4], [43.5, 107.4], [45.5, 109.4], [51, 109.4], [52.2, 110.6], [60.6, 110.6], [61.4, 109.8]]), YZ(IN - 1), 4.4)
-prism('Servo 3 wire window', sym([[23.5, 104.1], [26, 106.6], [36, 106.6], [37.1, 105.5], [41, 105.5], [42.5, 107], [43.5, 107], [45.9, 109.4], [51, 109.4], [52.2, 110.6], [60.2, 110.6], [63, 107.8]]), YZ(IN - 1), 6)
+prism('Servo 3 wire window', sym([[23.5, 104.1], [26, 106.6], [36, 106.6], [37.1, 105.5], [41, 105.5], [42.5, 107], [43.5, 107], [45.9, 109.4], [51, 109.4], [52.8, 111.2], [62.2, 111.2], [62.2, 108.6], [63, 107.8]]), YZ(IN - 1), 6)      # 1.3 beside the two plugs, which are 19.8 wide together
 prism('Wire ramp', [[15, 30.9], [16, 30.9], [16.4, 31.9], [19.4, 34.9], [19.4, 38], [15, 38]], XY(93.4), 13.2)      # eased top edge
 prism('Servo 3 panel recess', sym([[42.9, 109.5], [47.5, 109.5], [52, 114], [60, 114], [61.4, 112.6]]), YZ(IN - 1), 3)
 for s, n in ((1, 'top'), (-1, 'bottom')):       # the wires leave between servo 3 and the wall, 2.45 mm gap

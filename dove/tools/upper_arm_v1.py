@@ -61,7 +61,8 @@ for s, n in ((1, 'right'), (-1, 'left')):
         else: sunk(f'Tie screw {y:.0f} {z:.0f}', B, y, z, FACE, 12, 0, HEAD, CLR)
     if s > 0:       # plugs and wires of servo 4: open window, and a gutter over and under the case for the wires to the wrist
         prism('Plug recess', B, [[-50.9, 123.5], [-32.9, 123.5], [-32.9, 126.6], [-24, 126.6], [-24, 139.5], [-32.9, 139.5], [-32.9, 142.6], [-50.9, 142.6]], 15, 18.3, 'cut')
-        prism('Wire window', B, [[-50.9, 123.5], [-44.4, 123.5], [-41.3, 126.6], [-17, 126.6], [-14, 129.6], [-14, 136.5], [-17, 139.5], [-41.3, 139.5], [-44.4, 142.6], [-50.9, 142.6]], 15, 21, 'cut')
+        # the two plugs are 19.8 wide together and sit at y -51.3 to -46.4: 1.6 of room on both sides, and space towards the arm for fingers
+        prism('Wire window', B, [[-52.2, 121.5], [-42.5, 121.5], [-37.4, 126.6], [-17, 126.6], [-14, 129.6], [-14, 136.5], [-17, 139.5], [-37.4, 139.5], [-42.5, 144.6], [-52.2, 144.6]], 15, 21, 'cut')
         prism('Wire gutter', B, octo(-50.9, -44.4, 118.8, 147.3, .8), 9, 18.8, 'cut')
     else: prism('Servo panel recess', B, [[-60, 125.6], [-24, 125.6], [-24, 140.5], [-60, 140.5]], 15, 17.8, 'cut')
     prism('Middle window ' + n, B, octo(8.5, 36.5, 127.5, 138.5, 3), 15, 21, 'cut')

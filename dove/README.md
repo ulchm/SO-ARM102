@@ -6,7 +6,7 @@ A redesign of the follower arm from Robonine's [SO-ARM 102](https://github.com/r
 
 **[Live assembly instructions](https://claude.ai/artifact/ScXRMfkhV5rRRDY7zNgbyC)**: step by step, with 3D pictures. They change as parts are built and tested.
 
-**Status: the whole arm is not test-built yet.** Every part is drawn and checked against the others in the 3D model. The base, lower arm and upper arm are built and have moved under power. The hand is not on the arm yet, and the new joint between the wrist and the gripper has not been printed. Fits, wire slack and strength on a real arm are still to be proven.
+**Status: one arm is built and moves under power, all six joints and the gripper.** Since then the gripper has been drawn again: bigger teeth on gear and racks, grooved pads and M2x8 screws. The openings for the servo plugs are wider as well. These changed parts are checked in the 3D model but not printed yet. Strength and wear over time are still to be proven.
 
 ## What is different
 
@@ -41,13 +41,14 @@ In `camera-mount`, print `camera-arm-v4.stl` and `gripper-plate.stl`. The older 
 | 57 | M3x10 button head screw |
 | 22 | M3x16 button head screw |
 | 4 | M3x8 button head screw |
-| 28 | M2x6 socket head screw |
+| 28 | M2x6 socket head screw, servos 1 to 4 |
+| 11 | M2x8 socket head screw, servos 5 and 6 |
 | 4 | M3x4 set screw |
 | 1 | Bearing 6812 |
 | 2 | Flanged bearing MF106ZZ |
 | 2 | Steel rod, 6 x 125 mm |
 
-The servos are the stock follower set: STS3235 for joints 1 and 4, STS3250 for 2 and 3, STS3215 (12 V) for 5 and 6. Horn screws and 2x6 screws come with the servos.
+The servos are the stock follower set: STS3235 for joints 1 and 4, STS3250 for 2 and 3, STS3215 (12 V) for 5 and 6. Horn screws come with the servos. The 2x6 Phillips screws from the servo kits are not used.
 
 ## Printing
 

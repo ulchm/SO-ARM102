@@ -52,11 +52,11 @@ for s, n in SIDES:
     for (y, m), (a, b) in zip(YJ, ((7.5, 18.5), (-22, -11))):
         lo, hi = lohi(s, E, O); box(f'Ear {m} {n}', P, [XF - 1, a, lo], [1.4, b, hi], 'join')
         cyl(f'Side screw {m} {n}', P, [XJ, y, s * (E - 1)], [0, 0, s], 3.4, EAR + 2)
-prism('Plug window', P, sym([[-6.3, 9.4], [-5.8, 10.3], [.5, 10.3], [1.3, 9.5], [11.8, 9.5], [12.1, 9.8], [12.9, 9.1]]), YZ(XS - 1), XF - XS + 2)      # ports and raised label, straight through
+prism('Plug window', P, sym([[-6.9, 13], [3, 13], [6.5, 9.5], [11.8, 9.5], [12.1, 9.8], [12.9, 9.1]]), YZ(XS - 1), XF - XS + 2)      # ports with room for fingers, and the raised label, straight through
 cyl('Stub bore', P, [XS - 1, -17.3, 0], Xp, 8.4, 8)                      # servo 6's rear stub
 for y in (15.45, -9):
     for s, n in SIDES:
-        cyl(f'Servo screw {y} {n}', P, [XS - 1, y, s * 10.25], Xp, 2.7, 8); cyl(f'Servo screw head {y} {n}', P, [XS + 1.6, y, s * 10.25], Xp, 4.4, 8)
+        cyl(f'Servo screw {y} {n}', P, [XS - 1, y, s * 10.25], Xp, 2.7, 8); cyl(f'Servo screw head {y} {n}', P, [XS + 2.2, y, s * 10.25], Xp, 4.8, 8)       # M2x8: 5.8 in the servo, head flush
 cmd('appearance.assign', bodies=[A], color='#2f353d'); cmd('appearance.assign', bodies=[P], color='#c8452f')
 
 # ---- hardware
@@ -72,5 +72,5 @@ def xdir(p, s): return [0, 0, s, p[0], s, 0, 0, p[1], 0, 1, 0, p[2]]          # 
 def screw(family, size, length, name, poses): put(name, poses, lambda: cmd('parts.insert', family=family, size=size, length=length, point=[0, 0, 0], name=name))
 screw('button_head_cap_screw', 'M3', 10, 'M3x10 BHCS (ISO 7380)', [zdir([XJ, y, s * O], s) for s, _ in SIDES for y, _ in YJ]
       + [xdir([2.35, y, z], -1) for y in (-22.25, -12.35) for z in (-4.95, 4.95)])                       # into servo 5's horn
-screw('socket_head_cap_screw', 'M2', 6, 'M2x6 SHCS (ISO 4762)', [xdir([XS + 1.6, y, s * 10.25], 1) for y in (15.45, -9) for s, _ in SIDES])
+screw('socket_head_cap_screw', 'M2', 8, 'M2x8 SHCS (ISO 4762)', [xdir([XS + 2.2, y, s * 10.25], 1) for y in (15.45, -9) for s, _ in SIDES])
 json.dump({'commands': C}, open(sys.argv[1], 'w')); print(len(C), 'commands')

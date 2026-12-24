@@ -81,11 +81,12 @@ footer{font-size:15px;color:var(--soft)}footer p{max-width:90ch}
 <tr><td>57</td><td>M3×10 button head</td></tr>
 <tr><td>22</td><td>M3×16 button head</td></tr>
 <tr><td>4</td><td>M3×8 button head</td></tr>
-<tr><td>28</td><td>M2×6 socket head</td></tr>
+<tr><td>28</td><td>M2×6 socket head<small>Servos 1 to 4</small></td></tr>
+<tr><td>11</td><td>M2×8 socket head<small>4 for servo 5, 7 for servo 6. They replace the Phillips screws from the servo kits.</small></td></tr>
 <tr><td>4</td><td>M3×4 set screw</td></tr></table></div>
 <div><h3>From the servo kits</h3><table>
-<tr><td>6</td><td>M3×6 screw<small>One per servo, in the horn on the toothed shaft</small></td></tr>
-<tr><td>11</td><td>2×6 screw<small>4 for servo 5, 7 for servo 6. Count them before you start.</small></td></tr></table>
+<tr><td>6</td><td>M3×6 screw<small>One per servo, in the horn on the toothed shaft</small></td></tr></table>
+<div class="warn"><b>Check the depth once.</b> The M2×8 reach up to 6 mm into the plastic case of servos 5 and 6, and the maker’s drawing doesn’t say how deep the holes are. Push a toothpick into one hole on each side of a servo. If it stops before 6 mm, use M2×6.</div>
 <h3 style="margin-top:22px">Do the inserts in one go</h3><p>If all the parts are printed, melt in all 51 inserts in one sitting and heat the iron once. Step 1 of most chapters shows where they go. Try the servos and the bearing in their seats first: a part that has to be printed again takes its inserts with it.</p></div></div>
 </div></section>
 
@@ -349,15 +350,15 @@ footer{font-size:15px;color:var(--soft)}footer p{max-width:90ch}
 
 <section class="band chap" id="wrist"><div class="in"><h2>5. Wrist</h2>
 <p>A body with two ears and a flat cover. The wrist roll servo (ID 5) drops in from the top and the cover closes over it. It stays on the bench: the camera and gripper go on first, and the finished hand goes on the arm at the end.</p>
-<div class="warn"><b>Test-built once.</b> The first printed wrist went together and its screws lined up. The horn of servo 5 ran close to the edge of its opening, so the opening is now wider. The wider version has not been printed yet.</div>
+<div class="warn"><b>Test-built once.</b> The first printed wrist went together and its screws lined up. The horn of servo 5 ran close to the edge of its opening, so the opening is now wider. <b>The plugs of servo 5 could not be reached at all</b> with the wrist closed, so the walls beside them are now gone. The new version has not been printed yet.</div>
 <div class="kit"><div><h3>Printed parts</h3><table>
 <tr><td>1</td><td>Wrist body<small>Two ears with four holes each</small></td></tr>
 <tr><td>1</td><td>Wrist cover<small>Flat plate, three screw pockets</small></td></tr></table>
-<h3 style="margin-top:22px">Tools</h3><p>Soldering iron with an insert tip, 2 mm hex key, and a driver that fits the servo kit screws.</p></div>
+<h3 style="margin-top:22px">Tools</h3><p>Soldering iron with an insert tip, 2 mm hex key for M3, 1.5 mm hex key for M2, and a driver for the M3×6 horn screw.</p></div>
 <div><h3>Hardware</h3><table>
 <tr><td>3</td><td>M3 heat-set insert<small>Voron size, 5 mm wide, 4 mm long</small></td></tr>
 <tr><td>3</td><td>M3×10 button head<small>Wrist cover</small></td></tr>
-<tr><td>4</td><td>2×6 screw from the servo kit<small>Servo 5 to the wrist</small></td></tr>
+<tr><td>4</td><td>M2×8 socket head<small>Servo 5 to the wrist</small></td></tr>
 <tr><td>1</td><td>M3×6 screw from the servo kit<small>Servo 5 horn</small></td></tr>
 <tr><td>1</td><td>Servo ID 5 with its horn<small>STS3215</small></td></tr>
 <tr><td>1</td><td>Servo wire, 15 cm<small>Servo 5 to servo 6, the gripper</small></td></tr></table></div></div>
@@ -380,11 +381,11 @@ footer{font-size:15px;color:var(--soft)}footer p{max-width:90ch}
 <label class="done"><input type="checkbox" id="d-w2">Done</label></div></article>
 
 <article class="step" id="w3"><figure class="fig" id="fw3"><div class="pic"><img src="fw3.webp" alt="The cover above the wrist with three screws over it, and four small servo screws at the front and back."></div></figure>
-<div><h3>3. Close the cover</h3><p class="uses">Wrist cover, 3 × M3×10, 4 × 2×6 kit screws</p>
+<div><h3>3. Close the cover</h3><p class="uses">Wrist cover, 3 × M3×10, 4 × M2×8</p>
 <ol><li>Poke out the three thin skins in the cover’s screw pockets with the hex key.</li>
 <li>Lead the wire out at the back and over the top, so the cover doesn’t pinch it.</li>
 <li>Set the cover on and start all three M3×10 screws, but leave them a little loose.</li>
-<li>Put in the four kit screws: two from the front, two from the back. Tighten them.</li>
+<li>Put in the four M2×8: two from the front, two from the back. They cut their own thread in the plastic, so turn them slowly and stop when the head sits.</li>
 <li>Now tighten the three cover screws.</li></ol>
 <label class="done"><input type="checkbox" id="d-w3">Done</label></div></article>
 
@@ -401,16 +402,16 @@ footer{font-size:15px;color:var(--soft)}footer p{max-width:90ch}
 
 <section class="band chap" id="gripper"><div class="in"><h2>6. Gripper</h2>
 <p>Two jaws slide on two steel rods. One gear pulls both racks at once, so the jaws always move together. The TPU pads screw on and can be swapped later.</p>
-<div class="warn"><b>Not test-built yet.</b> These steps come from the 3D model. On the first print <b>the rods didn’t go through the jaws</b>, although the holes are the same size as the D6.1 test piece that fitted. Try both rods in both jaws before you bolt anything on.</div>
+<div class="warn"><b>Built once, then changed.</b> The first gripper works. This version has new pads with grooves, bigger teeth on gear and racks, longer racks, wider rod holes and M2×8 screws. <b>None of these has been printed yet.</b> Try both rods in both jaws before you bolt anything on.</div>
 <div class="kit"><div><h3>Printed parts</h3><table>
 <tr><td>1</td><td>Gripper frame<small>Flat plate with a wall at each end</small></td></tr>
 <tr><td>2</td><td>Jaw<small>Both the same</small></td></tr>
 <tr><td>2</td><td>Rack<small>Both the same, printed solid</small></td></tr>
 <tr><td>2</td><td>Rod cap<small>Short bar with two half-round grooves</small></td></tr>
 <tr><td>2</td><td>Bearing washer<small>1 mm thick</small></td></tr>
-<tr><td>2</td><td>TPU pad</td></tr>
-<tr><td>1</td><td>Gear<small>Small and round, printed solid. It is the original SO-ARM102 gripper’s gear, so one from a stock gripper fits too. The stock racks don’t.</small></td></tr></table>
-<h3 style="margin-top:22px">Tools</h3><p>Soldering iron with an insert tip, 2 mm and 1.5 mm hex keys, and a driver that fits the servo kit screws.</p></div>
+<tr><td>2</td><td>TPU pad<small>Print it standing on its flat end, as it lies in the file. That makes the grooved face rough. Softer TPU grips better.</small></td></tr>
+<tr><td>1</td><td>Gear<small>Small and round, 12 teeth, printed solid. Gear and racks belong together: the stock ones, and the 18-tooth gear of the first version, don’t fit these racks.</small></td></tr></table>
+<h3 style="margin-top:22px">Tools</h3><p>Soldering iron with an insert tip, 2 mm hex key for M3, 1.5 mm hex key for M2 and the set screws, and a driver for the M3×6 horn screw.</p></div>
 <div><h3>Hardware</h3><table>
 <tr><td>10</td><td>M3 heat-set insert<small>6 in the frame, 2 in each jaw</small></td></tr>
 <tr><td>8</td><td>M3×10 button head<small>4 for the rod caps, 2 for the racks, 2 for the pads</small></td></tr>
@@ -418,7 +419,7 @@ footer{font-size:15px;color:var(--soft)}footer p{max-width:90ch}
 <tr><td>2</td><td>Steel rod, 6 × 125 mm</td></tr>
 <tr><td>2</td><td>Flanged bearing MF106ZZ<small>6 × 10 × 3 mm</small></td></tr>
 <tr><td>4</td><td>M3×4 set screw<small>Gear to horn</small></td></tr>
-<tr><td>3</td><td>2×6 screw from the servo kit<small>Servo 6 to the frame</small></td></tr>
+<tr><td>3</td><td>M2×8 socket head<small>Servo 6 to the frame</small></td></tr>
 <tr><td>1</td><td>M3×6 screw from the servo kit<small>Horn to servo 6</small></td></tr>
 <tr><td>1</td><td>Servo ID 6 with its horn<small>STS3215</small></td></tr></table></div></div>
 </div></section>
@@ -449,7 +450,7 @@ footer{font-size:15px;color:var(--soft)}footer p{max-width:90ch}
 <div><h3>4. Snap on the pads</h3><p class="uses">2 TPU pads, 2 × M3×10</p>
 <ol><li>Press the round boss on the pad into the round pocket in the jaw.</li>
 <li>Work the pad’s rim over the edges of the tip until the ridge snaps into the groove all the way round.</li>
-<li>Put the M3×10 in from the grip side. It pushes through a thin skin in the jaw. Tighten until the head sits still, then stop: TPU squashes.</li></ol><p>The head ends up about 2 mm below the grip face, so it never touches what you pick up.</p>
+<li>Put the M3×10 in from the grip side. It pushes through a thin skin in the jaw. Tighten until the head sits still, then stop: TPU squashes.</li></ol><p>The head ends up just below the bottom of the groove. If you can feel it with a finger, tighten it a little more.</p>
 <label class="done"><input type="checkbox" id="d-g4">Done</label></div></article>
 
 <article class="step" id="g5"><figure class="fig" id="fg5"><div class="pic"><img src="fg5.webp" alt="Two bearings, two washers and two short screws lined up in front of the posts on the frame."></div></figure>
@@ -475,19 +476,19 @@ footer{font-size:15px;color:var(--soft)}footer p{max-width:90ch}
 <label class="done"><input type="checkbox" id="d-g7">Done</label></div></article>
 
 <article class="step" id="g8"><div class="stack2"><figure class="fig" id="fg8"><div class="pic"><img src="fg8.webp" alt="Servo, horn, set screws, gear and centre screw in one line."></div></figure><figure class="fig" id="fg9"><div class="pic"><img src="fg9.webp" alt="The servo with its gear behind the frame, and three small screws coming from the front."></div></figure></div>
-<div><h3>8. Gear and servo</h3><p class="uses">Gear, 4 × M3×4 set screws, servo ID 6, 1 × M3×6 and 3 × 2×6 kit screws</p>
+<div><h3>8. Gear and servo</h3><p class="uses">Gear, 4 × M3×4 set screws, servo ID 6, 1 × M3×6 kit screw, 3 × M2×8</p>
 <ol><li>Screw the four M3×4 set screws through the horn into the gear, from the horn side, so no gap opens between them.</li>
 <li><b>Turn servo 6 to the low end of its range:</b> a position of about 100 in <code>servo.py scan</code>. Don’t go to exactly 0, because the next step down from 0 reads as 4095. Then push the gear and horn onto the shaft and put the M3×6 kit screw in the centre.</li>
 <li>Push both jaws all the way out, against the end walls.</li>
 <li>Bring the servo in from the back, gear through the round hole. If the teeth don’t meet, move both jaws a touch until they do.</li>
-<li>Put the three 2×6 kit screws in from the front, between the jaws.</li></ol><p>Check that both jaws are the same distance from their walls. If one is a tooth ahead, pull the servo back out and line them up again.</p><div class="warn"><b>Set a low torque limit before the first powered test.</b> By a rough estimate, the servo at full force can strip the printed rack teeth.</div>
+<li>Put the three M2×8 in from the front, between the jaws.</li></ol><p>Check that both jaws are the same distance from their walls. If one is a tooth ahead, pull the servo back out and line them up again.</p><div class="warn"><b>Set a low torque limit before the first powered test.</b> The teeth are about twice as strong as on the first version, which held at 80 %. Full force has not been tried yet, so work up to it.</div>
 <label class="done"><input type="checkbox" id="d-g8">Done</label></div></article>
 
 <h3 style="margin-top:32px">Check it before it goes on the arm</h3>
 <ul><li>With the power off, push one jaw by hand: the other follows, and they meet in the middle.</li>
 <li>Connect servo 6 on its own and scan with the jaws open, then half closed. The position must go <b>up</b> as they close. If it goes down, or jumps from near 0 to near 4095, take the servo out, turn it to the other end of its range and fit it again.</li>
 <li>No screw touches the servo or the jaws anywhere in the travel.</li>
-<li>With the pads on, the jaws open to about 78 mm.</li></ul>
+<li>With the pads on, the jaws open to about 73 mm.</li></ul>
 </div></section>
 <section class="band chap" id="camera"><div class="in"><h2>7. Camera mount</h2>
 <p>The camera sits in a sandwich on a short arm between the wrist and the gripper. Four inserts go in the camera plate and four in the sides of the camera arm. The gripper gets a plate of its own on the bench, and four screws from the sides then join it to the arm.</p>
@@ -497,12 +498,12 @@ footer{font-size:15px;color:var(--soft)}footer p{max-width:90ch}
 <tr><td>1</td><td>Gripper plate<small>Flat, with four short ears and a window</small></td></tr>
 <tr><td>1</td><td>Camera tray<small>Four pegs the camera board sits on</small></td></tr>
 <tr><td>1</td><td>Camera clamp<small>Thin frame that goes over the board</small></td></tr></table>
-<h3 style="margin-top:22px">Tools</h3><p>Soldering iron with an insert tip, 2 mm hex key, and a slim driver that fits the servo kit screws.</p></div>
+<h3 style="margin-top:22px">Tools</h3><p>Soldering iron with an insert tip, 2 mm hex key for M3, 1.5 mm hex key for M2.</p></div>
 <div><h3>Hardware</h3><table>
 <tr><td>8</td><td>M3 heat-set insert<small>Voron size, 5 mm wide, 4 mm long. 4 in the camera plate, 4 in the camera arm</small></td></tr>
 <tr><td>2</td><td>M3×16 button head<small>Camera to plate</small></td></tr>
 <tr><td>10</td><td>M3×10 button head<small>2 for the camera plate, 4 for arm to wrist, 4 for the gripper</small></td></tr>
-<tr><td>4</td><td>2×6 screw from the servo kit<small>Gripper plate to servo 6</small></td></tr>
+<tr><td>4</td><td>M2×8 socket head<small>Gripper plate to servo 6</small></td></tr>
 <tr><td>1</td><td>Camera with its cable<small>A USB camera. Its cable goes to the computer, not to the adapter board.</small></td></tr>
 </table></div></div>
 </div></section>
@@ -512,7 +513,7 @@ footer{font-size:15px;color:var(--soft)}footer p{max-width:90ch}
 <article class="step" id="hand"><figure class="fig" id="f0"><div class="pic"><img src="f0.webp" alt="The hand pulled apart in one line: wrist with its horn, camera arm, gripper plate, then servo 6 with the finished gripper."></div></figure>
 <div><h3>How the hand goes together</h3><p><b>The gripper does not bolt to the wrist.</b> The camera arm sits between them and holds both.</p>
 <ol><li><b>Camera arm to wrist:</b> four M3×10 from the front, into servo 5’s horn. This is step 4.</li>
-<li><b>Gripper plate to servo 6:</b> four 2×6 kit screws, on the bench with nothing in the way. This is step 5.</li>
+<li><b>Gripper plate to servo 6:</b> four M2×8, on the bench with nothing in the way. This is step 5.</li>
 <li><b>Gripper to camera arm:</b> the plate’s four ears slide over the arm, and four M3×10 go in from the sides. This is step 6.</li></ol>
 <p>To take the gripper off again, undo the four side screws. Then the wire to servo 6 can be unplugged.</p>
 <div class="warn"><b>New joint, not built yet.</b> It replaces the first version, where two screws hid behind the wrist and the wire had too little room. It has been checked in the 3D model only.</div></div></article>
@@ -560,10 +561,10 @@ footer{font-size:15px;color:var(--soft)}footer p{max-width:90ch}
 <label class="done"><input type="checkbox" id="d4">Done</label></div></article>
 
 <article class="step" id="step5"><figure class="fig" id="f5"><div class="pic"><img src="f5.webp" alt="The finished gripper seen from the back of its servo, with the gripper plate and four small screws lined up behind it."></div></figure>
-<div><h3>5. Put the plate on the gripper servo</h3><p class="uses">The finished gripper (servo ID 6), gripper plate, 4 × 2×6 kit screws</p>
+<div><h3>5. Put the plate on the gripper servo</h3><p class="uses">The finished gripper (servo ID 6), gripper plate, 4 × M2×8</p>
 <ol><li>Hold the plate against the back of servo 6, ears pointing away from the gripper. The <b>window</b> goes over the two plugs and the raised label, the <b>round hole</b> over the round stub.</li>
 <li>Check that it lies flat all round. If it rocks, it is the wrong way up.</li>
-<li>Start all four 2×6 kit screws, then tighten them. They go straight into the servo’s own holes: <b>there are no inserts in this step.</b></li></ol>
+<li>Start all four M2×8, then tighten them gently. They go straight into the servo’s own holes: <b>there are no inserts in this step.</b></li></ol>
 <p>Do this on the bench, with the gripper lying in front of you.</p>
 <label class="done"><input type="checkbox" id="d5">Done</label></div></article>
 
@@ -597,7 +598,7 @@ footer{font-size:15px;color:var(--soft)}footer p{max-width:90ch}
 <article class="step" id="w5"><figure class="fig" id="fw5"><div class="pic"><img src="fw5.webp" alt="The finished hand in front of the upper arm: the wrist ears about to slide over the two horns of servo 4, with four screws on each side."></div></figure>
 <div><h3>1. Bolt the hand to the arm</h3><p class="uses">The finished hand, the wire from servo 4, 8 × M3×10</p>
 <ol><li>Power off. Rest the upper arm on something so it can’t drop.</li>
-<li><b>Plug the wire from servo 4 into the top port of servo 5 first.</b> There is only 8 mm behind that servo once the wrist is on. Check that the gripper wire is still in the lower port, and that the two run side by side and don’t cross.</li>
+<li><b>Plug the wire from servo 4 into the top port of servo 5 first,</b> with the hand lying next to the arm. You can reach the plug from both sides of the wrist. Once the ears are on servo 4 there is only 8 mm behind it, too little for a plug. If it won’t go in, take the cover and servo 5 out, plug it in and close the wrist again. Check that the gripper wire is still in the lower port, and that the two run side by side and don’t cross.</li>
 <li>Put the plain horn on servo 4’s smooth stub, with no screw, and hold it with a finger until the ear covers it.</li>
 <li>Slide the ears over the two horns, cover side up, with the hand <b>straight in line</b> with the upper arm. A groove inside each ear lets the horn screw and the servo’s rear stub pass.</li>
 <li>If the horn holes don’t line up near straight, take the horns off, turn them a tooth or two, and try again.</li>
@@ -679,7 +680,7 @@ const seq=(n,a,b)=>Array.from({length:b-a+1},(_,i)=>n+(a+i)), WRIST=['wristbody'
 const JAWS=['jaw','jaw2','rack','rack2'],PADS=['pad','pad2'],GBASE=['gframe','bearing','bearing2','washer','washer2'],GTOP=['cap','cap2','rods'],GSCR=['s_m8_1','s_m8_2',...seq('s_m10_',1,8)],GEAR=['gear','ghorn'];
 const UPPER=['ubodyR','ubodyL'],UPLATE=['uplateR','uplateL'],SV=n=>['fservo'+n],HN=n=>['fhornR'+n,'fhornL'+n],HS=n=>['fhscL'+n],LOWER=['lhalf','lhalf2'];
 const LSCR=[...seq('s_lm16_',1,4),...seq('s_lm2_',1,16)],USCR=[...seq('s_um10_',1,16),...seq('s_um16_',1,4),...seq('s_um2_',1,8)];
-const GRIP=[...GBASE,...GTOP,...JAWS,...PADS,...GEAR],WSCR=[...seq('s_w10_',1,11),'s_wkitf','s_wkitr'];
+const GRIP=[...GBASE,...GTOP,...JAWS,...PADS,...GEAR],WSCR=[...seq('s_w10_',1,11),...seq('s_wm2_',1,4)];
 // p: [names, role, explode offset]; roles pick the colour. wires: [points, thickness, explode offset, label, label point, label shift]
 // ties: [corners of the loop, width direction, label, label corner, label shift]. view: close-up [x, y, z, half width]. clip: cut plane, keeps the side it points to
 const BASE=['cbase','cbotring','cspacer','cholder'],DOVES=['cdoveR','cdoveL'],CINS=seq('s_cins',1,12),D=(n)=>[0,n,0];
@@ -717,9 +718,9 @@ const FIGS={
  h0:{up:UP,fwd:FRONT,yaw:-52,pitch:20,hero:1,p:[[[...BASE,'bholder','bcap',...LOWER,...UPPER,...UPLATE,...WRIST,'arm','gplate','plate','tray','clamp',...GBASE,'cap','cap2',...JAWS],'old'],[[...PADS,...DOVES],'dark'],[[...SIDE,'rods',...GSCR,'cam1','cam2',...seq('s_cm10_',5,12)],'steel'],[['gservo','wristservo','fservo','sv1servo',...SV(2),...SV(3)],'dark'],[['gear','ghorn','fhornR','fhornL',...HN(2),...HN(3)],'ghost'],[['board'],'pcb'],[['lens','lensbase'],'dark']]},
  fw1:{up:UP,fwd:REAR,yaw:-42,pitch:42,slide:['Apart','In place'],p:[[['wristbody'],'new'],[seq('s_wins',1,3),'brass',[0,18,0]]]},
  fw2:{up:UP,fwd:FRONT,yaw:-44,pitch:30,slide:['Apart','In place'],p:[[['wristbody'],'old'],[seq('s_wins',1,3),'brass'],[['wristservo'],'new',[0,46,0]],[['fspline5'],'brass',[0,46,0]],[['wconn'],'ghost',[0,46,0]]],wires:[['Servo 5 to 6',.9,[0,46,0],'15 cm wire to the gripper',4,[-40,-50]]]},
- fw3:{up:UP,fwd:FRONT,yaw:-50,pitch:36,slide:['Apart','Together'],p:[[['wristbody'],'old'],[['wristservo'],'dark'],[['fspline5'],'brass'],[['wconn'],'ghost'],[seq('s_wins',1,3),'brass'],[['wristcover'],'new',[0,26,0]],[seq('s_w10_',1,3),'steel',[0,46,0]],[['s_wkitf'],'steel',[-26,0,0]],[['s_wkitr'],'steel',[24,0,0]]],wires:[['Servo 5 to 6',.9,[0,26,0],'15 cm wire to the gripper',5,[-60,-50]]]},
- fw4:{up:UP,fwd:FRONT,yaw:-42,pitch:22,slide:['Apart','Together'],p:[[WRIST,'old'],[['wristservo'],'dark'],[['fspline5'],'brass'],[[...seq('s_w10_',1,3),'s_wkitf','s_wkitr'],'steel'],[['wristhorn'],'new',[-22,0,0]],[['s_whscrew'],'steel',[-44,0,0]]],wires:[['Servo 5 to 6',.9,0,'15 cm wire to the gripper',6,[-60,-60]]]},
- fw5:{up:UP,fwd:FRONT,yaw:-58,pitch:28,slide:['Apart','Together'],p:[[UPPER,'old',[60,0,0]],[['fservo'],'dark',[60,0,0]],[['fhornR','fhornL'],'ghost',[60,0,0]],[['arm','gplate','plate','tray','clamp','plug','cap','cap2',...GBASE,...JAWS],'old'],[['gservo','lens','lensbase',...PADS],'dark'],[[...SIDE,'rods','cam1','cam2'],'steel'],[['board'],'pcb'],[WRIST,'new'],[['wristservo'],'dark'],[['wristhorn'],'ghost'],[[...seq('s_w10_',1,3),'s_wkitf','s_wkitr'],'steel'],[seq('s_w10_',4,7),'steel',[0,0,-24]],[seq('s_w10_',8,11),'steel',[0,0,24]]],wires:[['Servo 4 to 5',.9,0,'From servo 4',5,[-40,-50]],['Servo 5 to 6',.9,0,'To the gripper',5,[50,-40]]]},
+ fw3:{up:UP,fwd:FRONT,yaw:-50,pitch:36,slide:['Apart','Together'],p:[[['wristbody'],'old'],[['wristservo'],'dark'],[['fspline5'],'brass'],[['wconn'],'ghost'],[seq('s_wins',1,3),'brass'],[['wristcover'],'new',[0,26,0]],[seq('s_w10_',1,3),'steel',[0,46,0]],[seq('s_wm2_',1,2),'steel',[-26,0,0]],[seq('s_wm2_',3,4),'steel',[24,0,0]]],wires:[['Servo 5 to 6',.9,[0,26,0],'15 cm wire to the gripper',5,[-60,-50]]]},
+ fw4:{up:UP,fwd:FRONT,yaw:-42,pitch:22,slide:['Apart','Together'],p:[[WRIST,'old'],[['wristservo'],'dark'],[['fspline5'],'brass'],[[...seq('s_w10_',1,3),...seq('s_wm2_',1,4)],'steel'],[['wristhorn'],'new',[-22,0,0]],[['s_whscrew'],'steel',[-44,0,0]]],wires:[['Servo 5 to 6',.9,0,'15 cm wire to the gripper',6,[-60,-60]]]},
+ fw5:{up:UP,fwd:FRONT,yaw:-58,pitch:28,slide:['Apart','Together'],p:[[UPPER,'old',[60,0,0]],[['fservo'],'dark',[60,0,0]],[['fhornR','fhornL'],'ghost',[60,0,0]],[['arm','gplate','plate','tray','clamp','plug','cap','cap2',...GBASE,...JAWS],'old'],[['gservo','lens','lensbase',...PADS],'dark'],[[...SIDE,'rods','cam1','cam2'],'steel'],[['board'],'pcb'],[WRIST,'new'],[['wristservo'],'dark'],[['wristhorn'],'ghost'],[[...seq('s_w10_',1,3),...seq('s_wm2_',1,4)],'steel'],[seq('s_w10_',4,7),'steel',[0,0,-24]],[seq('s_w10_',8,11),'steel',[0,0,24]]],wires:[['Servo 4 to 5',.9,0,'From servo 4',5,[-40,-50]],['Servo 5 to 6',.9,0,'To the gripper',5,[50,-40]]]},
  fg1:{up:UP,fwd:FRONT,yaw:-62,pitch:20,slide:['Apart','In place'],p:[[['gframe'],'new'],[['s_ins1','s_ins2'],'brass',[30,0,0]],[seq('s_ins',3,6),'brass',[-22,0,0]]],tags:[['A','s_ins1'],['A','s_ins2'],['B','s_ins3'],['B','s_ins4'],['B','s_ins5'],['B','s_ins6']]},
  fg2:{up:UP,fwd:REAR,yaw:-50,pitch:26,slide:['Apart','In place'],p:[[['jaw'],'new'],[['s_ins7'],'brass',[24,0,0]],[['s_ins9'],'brass',[0,0,22]]],tags:[['C','s_ins7'],['D','s_ins9']]},
  fg3:{up:UP,fwd:REAR,yaw:-36,pitch:26,slide:['Apart','Together'],p:[[['jaw'],'old'],[['s_ins7','s_ins9'],'brass'],[['rack'],'new',[30,0,0]],[['s_m10_5'],'steel',[56,0,0]]]},
@@ -728,16 +729,16 @@ const FIGS={
  fg6:{up:UP,fwd:REAR,yaw:-30,pitch:28,slide:['Apart','Together'],p:[[JAWS,'old'],[PADS,'dark'],[['s_m10_5','s_m10_6','s_m10_7','s_m10_8'],'steel'],[['rods'],'new',[0,0,95]]]},
  fg7:{up:UP,fwd:FRONT,yaw:-42,pitch:26,slide:['Apart','Together'],p:[[['gframe'],'old'],[['bearing','bearing2','s_m8_1','s_m8_2'],'steel'],[['washer','washer2'],'old'],[seq('s_ins',3,6),'brass'],[JAWS,'old',[-34,0,0]],[PADS,'dark',[-34,0,0]],[['rods'],'steel',[-34,0,0]],[['s_m10_5','s_m10_6','s_m10_7','s_m10_8'],'steel',[-34,0,0],1],[['cap','cap2'],'new',[-62,0,0]],[seq('s_m10_',1,4),'steel',[-84,0,0]]]},
  fg8:{up:UP,fwd:FRONT,yaw:-52,pitch:20,slide:['Apart','Together'],p:[[['gservo'],'dark',[34,0,0]],[['fspline6'],'brass',[34,0,0]],[['s_gset'],'steel',[16,0,0]],[['ghorn'],'ghost'],[['gear'],'new',[-18,0,0]],[['s_ghscrew'],'steel',[-40,0,0]]]},
- fg9:{up:UP,fwd:FRONT,yaw:-40,pitch:26,slide:['Apart','Together'],p:[[['gframe','cap','cap2',...JAWS,'washer','washer2'],'old'],[PADS,'dark'],[['rods','bearing','bearing2',...GSCR],'steel'],[['gservo'],'new',[52,0,0]],[GEAR,'new',[52,0,0]],[['s_ghscrew'],'steel',[52,0,0],1],[['s_gkit'],'steel',[-34,0,0]]]},
- f0:{up:[0,1,0],fwd:[-1,0,0],yaw:-62,pitch:16,slide:['Apart','Together'],p:[[WRIST,'old'],[['wristservo'],'dark'],[['wristhorn'],'ghost'],[['arm'],'new',[-48,0,0]],[C,'brass',[-48,0,0]],[HORN,'steel',[-80,0,0]],[['gplate'],'new',[-112,0,0]],[['jscr1','jscr2'],'steel',[-112,0,22]],[['jscr3','jscr4'],'steel',[-112,0,-22]],[['m2'],'steel',[-98,0,0]],[['gservo'],'dark',[-136,0,0]],[[...GBASE,'cap','cap2',...JAWS,...GEAR],'old',[-136,0,0]],[PADS,'dark',[-136,0,0]],[['rods',...GSCR,'s_gkit'],'steel',[-136,0,0],1]],names:[['Wrist, servo 5','wristbody',0,-80],['Camera arm','arm',-52,-135,1],['Gripper plate','gplate',48,-135,1],['Servo 6 and gripper','gframe',40,-92],['4 × M3×10, from the sides','jscr4',50,100,1],['4 × M3×10','horn1',-125,100,1]]},
+ fg9:{up:UP,fwd:FRONT,yaw:-40,pitch:26,slide:['Apart','Together'],p:[[['gframe','cap','cap2',...JAWS,'washer','washer2'],'old'],[PADS,'dark'],[['rods','bearing','bearing2',...GSCR],'steel'],[['gservo'],'new',[52,0,0]],[GEAR,'new',[52,0,0]],[['s_ghscrew'],'steel',[52,0,0],1],[seq('s_gm2_',1,3),'steel',[-34,0,0]]]},
+ f0:{up:[0,1,0],fwd:[-1,0,0],yaw:-62,pitch:16,slide:['Apart','Together'],p:[[WRIST,'old'],[['wristservo'],'dark'],[['wristhorn'],'ghost'],[['arm'],'new',[-48,0,0]],[C,'brass',[-48,0,0]],[HORN,'steel',[-80,0,0]],[['gplate'],'new',[-112,0,0]],[['jscr1','jscr2'],'steel',[-112,0,22]],[['jscr3','jscr4'],'steel',[-112,0,-22]],[seq('s_pm2_',1,4),'steel',[-98,0,0]],[['gservo'],'dark',[-136,0,0]],[[...GBASE,'cap','cap2',...JAWS,...GEAR],'old',[-136,0,0]],[PADS,'dark',[-136,0,0]],[['rods',...GSCR,...seq('s_gm2_',1,3)],'steel',[-136,0,0],1]],names:[['Wrist, servo 5','wristbody',0,-80],['Camera arm','arm',-52,-135,1],['Gripper plate','gplate',48,-135,1],['Servo 6 and gripper','gframe',40,-92],['4 × M3×10, from the sides','jscr4',50,100,1],['4 × M3×10','horn1',-125,100,1]]},
  f1:{up:BACK,fwd:[.5,-S,0],yaw:-38,pitch:30,slide:['Apart','In place'],p:[[['plate'],'new'],[A,'brass',mul(BACK,14)],[B,'brass',[14,0,0]]],tags:[['A','insertA1'],['A','insertA2'],['B','insertB1'],['B','insertB2']]},
  f2:{up:[-.5,S,0],fwd:OUT,yaw:58,pitch:20,slide:['Apart','Together'],p:[[['plate'],'old'],[A.concat(B),'brass'],[['tray'],'new',mul(OUT,24)],[['board'],'pcb',mul(OUT,44)],[['plug'],'old',mul(OUT,44)],[['lens','lensbase'],'dark',mul(OUT,44)],[['clamp'],'new',mul(OUT,78)],[['cam1','cam2'],'steel',mul(OUT,96)]],wires:[[[...PLUG,[-9,19,-5],[-7,8,-3],[-8,-4,-2]],2,mul(OUT,44),'Camera wire',4,[64,-6]]]},
  f3:{up:[0,1,0],fwd:[1,0,0],yaw:52,pitch:18,slide:['Apart','Together'],p:[[['plate','tray','clamp'],'old'],[['board'],'pcb'],[['plug'],'old'],[['lens','lensbase'],'dark'],[['cam1','cam2'],'steel'],[B.concat(A),'brass'],[['arm'],'new',[26,0,0]],[['joint1','joint2'],'steel',[46,0,0]]],wires:[[[...GAP,[24,33.5,0],[44,30,0],[58,16,0],[62,0,0]],2,0,'Camera wire',8,[-20,26]]]},
  f4:{up:[0,1,0],fwd:[-1,0,0],yaw:-50,pitch:16,slide:['Apart','Together'],p:[[WRIST,'ghost'],[['wristservo'],'dark'],[['wristhorn'],'ghost'],[['plate','tray','clamp','plug'],'old',[-34,0,0]],[['board'],'pcb',[-34,0,0]],[['lens','lensbase'],'dark',[-34,0,0]],[['cam1','cam2','joint1','joint2'],'steel',[-34,0,0],1],[['arm'],'new',[-34,0,0]],[HORN,'steel',[-72,0,0]]],wires:[[CAMWIRE,2,[-34,0,0],'Camera wire',7,[-30,-34]]]},
- f5:{up:[0,1,0],fwd:[1,0,0],yaw:40,pitch:22,slide:['Apart','Together'],p:[[['gservo'],'dark'],[[...GBASE,'cap','cap2',...JAWS,...GEAR],'old'],[PADS,'dark'],[['rods',...GSCR],'steel',[0,0,0],1],[['gplate'],'new',[34,0,0]],[['m2'],'steel',[56,0,0]]]},
- f6:{up:[0,1,0],fwd:[-1,0,0],yaw:-58,pitch:24,slide:['Apart','Together'],p:[[WRIST,'ghost'],[['wristservo'],'dark'],[['wristhorn'],'ghost'],[['arm','plate','tray','clamp','plug'],'old'],[C,'brass'],[['board'],'pcb'],[['lens','lensbase'],'dark'],[['cam1','cam2','joint1','joint2'].concat(HORN),'steel'],[['gplate'],'new',[-46,0,0]],[['jscr1','jscr2'],'steel',[-46,0,24]],[['jscr3','jscr4'],'steel',[-46,0,-24]],[['m2'],'steel',[-46,0,0]],[['gservo'],'dark',[-46,0,0]],[[...GBASE,'cap','cap2'],'old',[-46,0,0]],[[...JAWS,...GEAR],'old',[-46,0,0]],[PADS,'dark',[-46,0,0]],[['rods',...GSCR],'steel',[-46,0,0],1],[['wconn'],'ghost']],wires:[[CAMWIRE,2,0],[SRVWIRE,1.6,0,'Servo wire',2,[-75,125]]]},
+ f5:{up:[0,1,0],fwd:[1,0,0],yaw:40,pitch:22,slide:['Apart','Together'],p:[[['gservo'],'dark'],[[...GBASE,'cap','cap2',...JAWS,...GEAR],'old'],[PADS,'dark'],[['rods',...GSCR],'steel',[0,0,0],1],[['gplate'],'new',[34,0,0]],[seq('s_pm2_',1,4),'steel',[56,0,0]]]},
+ f6:{up:[0,1,0],fwd:[-1,0,0],yaw:-58,pitch:24,slide:['Apart','Together'],p:[[WRIST,'ghost'],[['wristservo'],'dark'],[['wristhorn'],'ghost'],[['arm','plate','tray','clamp','plug'],'old'],[C,'brass'],[['board'],'pcb'],[['lens','lensbase'],'dark'],[['cam1','cam2','joint1','joint2'].concat(HORN),'steel'],[['gplate'],'new',[-46,0,0]],[['jscr1','jscr2'],'steel',[-46,0,24]],[['jscr3','jscr4'],'steel',[-46,0,-24]],[seq('s_pm2_',1,4),'steel',[-46,0,0]],[['gservo'],'dark',[-46,0,0]],[[...GBASE,'cap','cap2'],'old',[-46,0,0]],[[...JAWS,...GEAR],'old',[-46,0,0]],[PADS,'dark',[-46,0,0]],[['rods',...GSCR],'steel',[-46,0,0],1],[['wconn'],'ghost']],wires:[[CAMWIRE,2,0],[SRVWIRE,1.6,0,'Servo wire',2,[-75,125]]]},
  f8:{up:[0,0,1],fwd:[-1,0,0],yaw:-34,pitch:26,slide:['Apart','In place'],p:[[['arm'],'new'],[['jins1','jins2'],'brass',[0,0,10]],[['jins3','jins4'],'brass',[0,0,-10]]],tags:[['C','jins1'],['C','jins2'],['C','jins3'],['C','jins4']]},
- f7:{up:[0,1,0],fwd:[1,0,0],yaw:-34,pitch:38,p:[[[...WRIST,'wconn'],'ghost'],[['wristservo'],'dark'],[['wristhorn'],'ghost'],[['arm','gplate','plate','tray','clamp','plug','gservo',...GBASE,'cap','cap2',...JAWS],'old'],[PADS,'dark'],[[...SIDE,'rods'],'steel'],[['board'],'pcb'],[['lens','lensbase'],'dark'],[['cam1','cam2','joint1','joint2','m2'],'steel'],[A.concat(B),'brass']],wires:[[CAMWIRE,2,0,'Camera wire',8,[34,-30]],[SRVWIRE,1.6,0,'Servo wire',5,[-70,-34]]]}};
+ f7:{up:[0,1,0],fwd:[1,0,0],yaw:-34,pitch:38,p:[[[...WRIST,'wconn'],'ghost'],[['wristservo'],'dark'],[['wristhorn'],'ghost'],[['arm','gplate','plate','tray','clamp','plug','gservo',...GBASE,'cap','cap2',...JAWS],'old'],[PADS,'dark'],[[...SIDE,'rods'],'steel'],[['board'],'pcb'],[['lens','lensbase'],'dark'],[['cam1','cam2','joint1','joint2',...seq('s_pm2_',1,4)],'steel'],[A.concat(B),'brass']],wires:[[CAMWIRE,2,0,'Camera wire',8,[34,-30]],[SRVWIRE,1.6,0,'Servo wire',5,[-70,-34]]]}};
 
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const probe=document.createElement('i');probe.hidden=true;document.body.append(probe);
@@ -790,7 +791,7 @@ function start(data){
       if(f.roll&&/^wrist/.test(n)){g.position.y=17.3;const h=new THREE.Group();h.add(g);spin.add(h)}else scene.add(g);
       const bb=geo[mesh].flat.boundingBox.clone();if(m)bb.applyMatrix4(new THREE.Matrix4().fromArray(m));
       const it={n,g,bb,mid:bb.getCenter(new THREE.Vector3()),off:V(off||[0,0,0])};
-      if(off&&!quiet&&/^(insert|cam|joint|horn|s_(?!w?gkit|wkit|gset))/.test(n)){it.lead=new THREE.Line(new THREE.BufferGeometry().setFromPoints([it.mid,it.mid.clone().add(it.off)]),lead);scene.add(it.lead)}
+      if(off&&!quiet&&/^(insert|cam|joint|horn|s_(?!gset))/.test(n)){it.lead=new THREE.Line(new THREE.BufferGeometry().setFromPoints([it.mid,it.mid.clone().add(it.off)]),lead);scene.add(it.lead)}
       items.push(it)}
     for(const[pts,rad,off,,,,wc]of f.wires||[]){const tube=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(V),false,'catmullrom',.5),120,rad,12);tube.computeBoundingBox();
       const g=new THREE.Mesh(tube,mats[wc||'wire']),bb=tube.boundingBox;scene.add(g);items.push({n:'wire',g,bb,mid:bb.getCenter(new THREE.Vector3()),off:V(off||[0,0,0])})}
