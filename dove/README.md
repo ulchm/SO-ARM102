@@ -24,9 +24,10 @@ A redesign of the follower arm from Robonine's [SO-ARM 102](https://github.com/r
 | Folder | What is in it |
 |---|---|
 | `base`, `lower-arm`, `upper-arm`, `wrist`, `gripper`, `camera-mount`, `board-holder` | One part group each: the SolidCraft design (`.sc`), a STEP file and print-ready STLs |
+| `calibration` | Tool for the hand camera: a clip that holds a focus card 200 mm in front of the lens, and a checker board for measuring the lens |
 | `dove-assembly.sc` | The whole arm put together |
 | `stock-assembly.sc` | The original arm, for comparison |
-| `robo-arm-dove.3mf` | OrcaSlicer project with all eleven plates |
+| `robo-arm-dove.3mf` | OrcaSlicer project with all twelve plates |
 | `manual` | Source of the [live assembly instructions](https://claude.ai/artifact/ScXRMfkhV5rRRDY7zNgbyC). To view it offline, run `python3 -m http.server` in `manual/site` and open it in a browser. |
 | `wires` | Wire routes and a script that measures their clearance |
 | `tools` | Scripts that generate the parts and the slicer plates |
@@ -59,6 +60,8 @@ Drawn for ASA-GF on a 0.4 mm nozzle with 0.2 mm layers.
 | Upper and lower arm, elbow plates | 6 | 15 % gyroid |
 | Gear and gear racks | 4 | 100 % |
 | Everything else | 4 | 40 % grid |
+
+The Calibration Tool plate needs two colours. Start with a light filament. The printer pauses at 2.65 mm; change to a dark one there for the pattern.
 
 Insert holes are drawn at 4.8 mm, because holes this size print about 0.4 mm small in this material. The first parts had 4.4 mm holes, and the inserts did not sit in them.
 
