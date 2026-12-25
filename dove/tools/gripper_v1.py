@@ -134,7 +134,7 @@ for i, (x, y) in enumerate(((7, 24), (0, 31), (-7, 24), (0, 17))): cyl(f'Set scr
 # ---- bearing washer, two of them
 cyl('Washer disc', 'Bearing washer', [0, BY, 10], Zp, 7.8, 1, 'new'); cyl('Washer hole', 'Bearing washer', [0, BY, 9], Zp, CLR, 3)
 
-# ---- TPU pad, prints standing on its flat end (Z 50) so the grip face gets the rough layer lines, not the smooth bed.
+# ---- TPU pad, prints standing on its tip (Z 88.5 down): the grip face gets the rough layer lines, not the smooth bed, and the pocket and the end of the long V have no roof over air.
 # Two V grooves, 16 wide and 4 deep, hold round handles both ways; their flanks are sawtooth, the flats around them diced.
 T = 'TPU pad'; FACE = 36.5      # the jaw's face is at X 42
 prism('Pad block', T, tip(2.1, 50, 88.5), YZ(FACE), 44.8 - FACE, 'new')

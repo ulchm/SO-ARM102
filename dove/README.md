@@ -27,7 +27,7 @@ A redesign of the follower arm from Robonine's [SO-ARM 102](https://github.com/r
 | `calibration` | Tool for the hand camera: a clip that holds a focus card 200 mm in front of the lens, and a checker board for measuring the lens |
 | `dove-assembly.sc` | The whole arm put together |
 | `stock-assembly.sc` | The original arm, for comparison |
-| `robo-arm-dove.3mf` | OrcaSlicer project with all twelve plates |
+| `robo-arm-dove.3mf` | OrcaSlicer project on seven plates: four of ASA-GF that stay 50 mm clear of the edge of a 300 mm bed, one of TPU, the dove inlays (another colour) and the calibration tool |
 | `manual` | Source of the [live assembly instructions](https://claude.ai/artifact/ScXRMfkhV5rRRDY7zNgbyC). To view it offline, run `python3 -m http.server` in `manual/site` and open it in a browser. |
 | `wires` | Wire routes and a script that measures their clearance |
 | `tools` | Scripts that generate the parts and the slicer plates |
@@ -57,9 +57,9 @@ Drawn for ASA-GF on a 0.4 mm nozzle with 0.2 mm layers.
 
 | Parts | Walls | Infill |
 |---|---:|---|
-| Upper and lower arm, elbow plates | 6 | 15 % gyroid |
+| Everything not listed below | 6 | 15 % gyroid |
 | Gear and gear racks | 4 | 100 % |
-| Everything else | 4 | 40 % grid |
+| TPU pads, calibration tool | 4 | 40 % grid |
 
 The Calibration Tool plate needs two colours. Start with a light filament. The printer pauses at 2.65 mm; change to a dark one there for the pattern.
 
