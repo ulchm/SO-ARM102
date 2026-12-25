@@ -66,8 +66,6 @@ for s, n in ((1, 'right'), (-1, 'left')):
         prism('Wire gutter', B, octo(-50.9, -44.4, 118.8, 147.3, .8), 9, 18.8, 'cut')
     else: prism('Servo panel recess', B, [[-60, 125.6], [-24, 125.6], [-24, 140.5], [-60, 140.5]], 15, 17.8, 'cut')
     prism('Middle window ' + n, B, octo(8.5, 36.5, 127.5, 138.5, 3), 15, 21, 'cut')
-    slab('Zip slot top ' + n, B, [[4, 27.2], [6, 27.2], [6, 30.8], [4, 30.8]], 139, 150, 'cut')
-    slab('Zip slot front ' + n, B, [[13, -13.8], [15, -13.8], [15, -10.2], [13, -10.2]], 143, 150, 'cut')
     cmd('solid.chamfer', edges=[[s * 20, -58.7, 120.4], [s * 20, -58.7, 145.7], [s * 20, -20, 149], [s * 20, -20, 117], [s * 10, -36, 149], [s * 10, -36, 117], [s * 2.5, 19.7, 140], [s * 2.5, 19.7, 126], [s * 7, 46, 140], [s * 7, 46, 126]], distance=.8, name='Body edges ' + n)
     # ---- elbow plate: lies on the body's face (|x| 20), steps back to |x| 21 beside the lower arm
     prism('Plate ' + n, P, PLATE, 21, OUT, 'new'); cyl('Elbow disc ' + n, P, *EL, 21, OUT, 2 * R, 'join')

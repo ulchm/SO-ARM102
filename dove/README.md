@@ -16,7 +16,7 @@ A redesign of the follower arm from Robonine's [SO-ARM 102](https://github.com/r
 - **Drop-in servo pockets.** The screws hold the servos, not a press fit.
 - **New gripper** with screwed rod caps and TPU pads that can be swapped.
 - **New camera mount** for the InnoMaker U20CAM-1080P board. The gripper has a plate of its own that screws to the camera arm from the sides.
-- **Wire routes** drawn in the model, with slots for zip ties.
+- **Wire routes** drawn in the model. No zip ties: the wires press into three notches and a hook at the wrist joint.
 - **A dove** on each side of the tower.
 
 ## Folders

@@ -181,10 +181,14 @@ for s, n, name in ((1, 'R', 'Dove inlay right'), (-1, 'L', 'Dove inlay left')):
     prism(name, name, inlay, YZ(f if s > 0 else -f - THICK), THICK, 'new')
     for i, (y, z) in enumerate(notches): cyl(f'{name} notch {i+1}', name, [s * (f - 1), y, z], [s, 0, 0], .36, 5)
     cyl(name + ' eye', name, [s * (f - 1), ey, ez], [s, 0, 0], round(2 * er + .3, 3), 5)
-# cables: open notch at the back for the cable from the adapter board, zip-tie slots beside it and in the servo front wall
-box('Cable notch', H, [-2.2, 34, 66], [2.2, 42, 75], 'cut')
-for x in (-6, 6):
-    box(f'Back tie slot {x}', H, [x - 1.2, 34, 66], [x + 1.2, 42, 70], 'cut'); box(f'Front tie slot {x}', H, [x - 1.2, -16, 61.5], [x + 1.2, -9, 65], 'cut')
+# wires: no zip ties. A notch with a narrow mouth in the top of the wall; the three wires are pressed in one at a time and stay below the edge,
+# clear of the lower arm. Front: servo 1 to 2, in the wall ahead of servo 1. Back: from the adapter board.
+def wire_notch(name, x, y, top, seat):      # mouth 2.6, seat 4.4 wide and 4 high
+    m, w = 1.3, 2.2; z = seat + 4
+    cmd('sketch.create', plane=dict(origin=[x, y[1], 0], x_dir=[1, 0, 0], y_dir=[0, 0, 1]), name=name + ' sketch')
+    cmd('sketch.line', points=[[-w + .6, seat], [w - .6, seat], [w, seat + .6], [w, z - .9], [m, z], [m, top - 1], [m + 1.2, top + .2], [m + 1.2, top + 1], [-m - 1.2, top + 1], [-m - 1.2, top + .2], [-m, top - 1], [-m, z], [-w, z - .9], [-w, seat + .6]], closed=True); cmd('sketch.finish')
+    cmd('solid.extrude', sketch=name + ' sketch', distance=y[1] - y[0], operation='cut', targets=[H], name=name)
+wire_notch('Wire notch front', -4.5, (-16, -9), 67, 60.8); wire_notch('Wire notch back', 0, (34, 42), 74, 66)
 
 for b, c in ((B,'#2f353d'),(K,'#c8452f'),(W,'#d9a441'),(G,'#c8452f'),(P,'#d9a441'),(H,'#2f353d'),('Dove inlay right','#f2efe6'),('Dove inlay left','#f2efe6')): cmd('appearance.assign', bodies=[b], color=c)
 cmd('component.from_bodies', bodies=[B, K, W, G, P, H, 'Dove inlay right', 'Dove inlay left'])

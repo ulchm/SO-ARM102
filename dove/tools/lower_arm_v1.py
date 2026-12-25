@@ -61,9 +61,6 @@ for z in (88.8, 111.2):
     cyl(f'M3 head {z}', 3.5, z, SEAT, 21, 6.6); cyl(f'M3 hole {z}', 3.5, z, -1, SEAT - .4, 3.4)      # 0.4 skin
     cyl(f'M3 insert {z}', 29.5, z, -1, 5.4, 4.8)      # the maker's 4.4 + 0.4: these holes print small
 
-# ---- zip tie for the servo 2 to servo 3 wire: two slots through the floor, joined by a groove outside
-for y in (12.5, 19): box(f'Tie slot {y}', [15, y, 98], [21, y + 1.6, 102])
-box('Tie groove', [18.4, 12.5, 98], [21, 20.6, 102])
 cmd('appearance.assign', bodies=[A], color='#2f353d')
 
 # ---- assembly
