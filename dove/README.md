@@ -6,7 +6,9 @@ A redesign of the follower arm from Robonine's [SO-ARM 102](https://github.com/r
 
 **[Live assembly instructions](https://claude.ai/artifact/ScXRMfkhV5rRRDY7zNgbyC)**: step by step, with 3D pictures. They change as parts are built and tested.
 
-**Status: one arm is built and moves under power, all six joints and the gripper.** Since then the gripper has been drawn again: bigger teeth on gear and racks, grooved pads and M2x8 screws. The openings for the servo plugs are wider as well. These changed parts are checked in the 3D model but not printed yet. Strength and wear over time are still to be proven.
+**Status: version 1 is done.** One arm was built. It moved under power on all six joints, and picked up screws and sorted them by length into two bins.
+
+**Version 2 is what you find here now, and it is being printed.** It has a gripper with bigger teeth and grooved pads, M2x8 screws at the last two servos, more room for the servo plugs, a wrist whose wire runs through the middle of the joint, and no zip ties. The changed parts are checked in the 3D model but not test-built yet. Strength and wear over time are still to be proven.
 
 ## What is different
 
@@ -24,11 +26,11 @@ A redesign of the follower arm from Robonine's [SO-ARM 102](https://github.com/r
 | Folder | What is in it |
 |---|---|
 | `base`, `lower-arm`, `upper-arm`, `wrist`, `gripper`, `camera-mount`, `board-holder` | One part group each: the SolidCraft design (`.sc`), a STEP file and print-ready STLs |
-| `pi-case` | Case for a Raspberry Pi 5 with its Active Cooler, joined to the electronics box by a new cap. Not printed yet, and not in the slicer project yet |
+| `pi-housing` | One housing for the servo board, a Raspberry Pi 5 with its Active Cooler and a 12 V to 5 V converter, all fed by one 12 V plug. It takes the place of `board-holder`. Optional, and not printed yet |
 | `calibration` | Tool for the hand camera: a clip that holds a focus card 200 mm in front of the lens, and a checker board for measuring the lens |
 | `dove-assembly.sc` | The whole arm put together |
 | `stock-assembly.sc` | The original arm, for comparison |
-| `robo-arm-dove.3mf` | OrcaSlicer project on seven plates: four of ASA-GF that stay 50 mm clear of the edge of a 300 mm bed, one of TPU, the dove inlays (another colour) and the calibration tool |
+| `robo-arm-dove.3mf` | OrcaSlicer project on eight plates: four of ASA-GF that stay 50 mm clear of the edge of a 300 mm bed, one of TPU, the dove inlays (another colour), the calibration tool and the Raspberry Pi housing. The plain `board-holder` box is not on a plate; for an arm without a Pi, add its STLs yourself |
 | `manual` | Source of the [live assembly instructions](https://claude.ai/artifact/ScXRMfkhV5rRRDY7zNgbyC). To view it offline, run `python3 -m http.server` in `manual/site` and open it in a browser. |
 | `wires` | Wire routes and a script that measures their clearance |
 | `tools` | Scripts that generate the parts and the slicer plates |
@@ -49,6 +51,8 @@ In `camera-mount`, print `camera-arm-v4.stl` and `gripper-plate.stl`. The older 
 | 1 | Bearing 6812 |
 | 2 | Flanged bearing MF106ZZ |
 | 2 | Steel rod, 6 x 125 mm |
+
+The Raspberry Pi housing needs 2 M2x6 and 8 M2x8 socket head screws, a converter (12 V to 5 V, 5 A, USB-C plug), a 12 V panel socket, a rocker switch, two 3-wire lever connectors and a 30 cm USB-A to USB-C cable. With it, leave out 2 inserts and 2 M3x8.
 
 The servos are the stock follower set: STS3235 for joints 1 and 4, STS3250 for 2 and 3, STS3215 (12 V) for 5 and 6. Horn screws come with the servos. The 2x6 Phillips screws from the servo kits are not used.
 

@@ -56,7 +56,8 @@ footer{font-size:15px;color:var(--soft)}footer p{max-width:90ch}
 <li><span class="tag">5</span><span><a href="#wrist">Wrist</a><br>4 steps, 3 inserts</span></li>
 <li><span class="tag">6</span><span><a href="#gripper">Gripper</a><br>8 steps, 10 inserts</span></li>
 <li><span class="tag">7</span><span><a href="#camera">Camera mount</a><br>6 steps, 8 inserts. The gripper goes on here too.</span></li>
-<li><span class="tag">8</span><span><a href="#final">Final assembly</a><br>4 steps, from joining the hand to first power</span></li>
+<li><span class="tag">8</span><span><a href="#final">Final assembly</a><br>6 steps, from joining the hand to measuring the arm</span></li>
+<li><span class="tag">9</span><span><a href="#pi">Housing with a Raspberry Pi</a><br>4 steps, no inserts. Optional.</span></li>
 </ul></div>
 <figure class="fig" id="h0"><div class="pic"><img src="h0.webp" alt="The finished arm: foot plate, tower with a dove on its side, folded arm, camera and open gripper."></div></figure>
 </div></header>
@@ -67,7 +68,7 @@ footer{font-size:15px;color:var(--soft)}footer p{max-width:90ch}
 <div class="kit"><div><h3>1. Set up each servo</h3><p class="uses">Six servos, adapter board, 12 V supply, USB-C cable</p>
 <ol><li>Check that the jumper on the adapter board is at <b>B</b>. Connect the 12 V supply and the USB-C cable. USB alone doesn’t power the servos.</li>
 <li>Connect <b>one servo at a time</b> and set its ID with <code>servo.py setid</code>. Write the number on the case.</li></ol>
-<p>It doesn’t matter how far round servos 1 to 5 are when you build them in. You store the middle of each joint at the very end, once the arm is together. Servo 6, the gripper, is set in its own chapter.</p>
+<p>It doesn’t matter how far round the servos are when you build them in, the gripper’s included. You store where each joint is at the very end, once the arm is together.</p>
 <label class="done"><input type="checkbox" id="d-p1">Done</label></div>
 <div><h3>2. Test the whole chain</h3><p class="uses">The six real wires, the camera and its cable</p>
 <ol><li><b>Unplug the 12 V</b> before you plug or unplug any servo wire.</li>
@@ -467,7 +468,7 @@ footer{font-size:15px;color:var(--soft)}footer p{max-width:90ch}
 <article class="step" id="g8"><div class="stack2"><figure class="fig" id="fg8"><div class="pic"><img src="fg8.webp" alt="Servo, horn, set screws, gear and centre screw in one line."></div></figure><figure class="fig" id="fg9"><div class="pic"><img src="fg9.webp" alt="The servo with its gear behind the frame, and three small screws coming from the front."></div></figure></div>
 <div><h3>8. Gear and servo</h3><p class="uses">Gear, 4 × M3×4 set screws, servo ID 6, 1 × M3×6 kit screw, 3 × M2×8</p>
 <ol><li>Screw the four M3×4 set screws through the horn into the gear, from the horn side, so no gap opens between them.</li>
-<li><b>Turn servo 6 to the low end of its range:</b> a position of about 100 in <code>servo.py scan</code>. Don’t go to exactly 0, because the next step down from 0 reads as 4095. Then push the gear and horn onto the shaft and put the M3×6 kit screw in the centre.</li>
+<li>Push the gear and horn onto servo 6’s shaft and put the M3×6 kit screw in the centre. It doesn’t matter how far round the shaft is.</li>
 <li>Push both jaws all the way out, against the end walls.</li>
 <li>Bring the servo in from the back, gear through the round hole. If the teeth don’t meet, move both jaws a touch until they do.</li>
 <li>Put the three M2×8 in from the front, between the jaws.</li></ol><p>Check that both jaws are the same distance from their walls. If one is a tooth ahead, pull the servo back out and line them up again.</p><div class="warn"><b>Set a low torque limit before the first powered test.</b> The teeth are about twice as strong as on the first version, which held at 80 %. Full force has not been tried yet, so work up to it.</div>
@@ -475,7 +476,7 @@ footer{font-size:15px;color:var(--soft)}footer p{max-width:90ch}
 
 <h3 style="margin-top:32px">Check it before it goes on the arm</h3>
 <ul><li>With the power off, push one jaw by hand: the other follows, and they meet in the middle.</li>
-<li>Connect servo 6 on its own and scan with the jaws open, then half closed. The position must go <b>up</b> as they close. If it goes down, or jumps from near 0 to near 4095, take the servo out, turn it to the other end of its range and fit it again.</li>
+<li>Connect servo 6 on its own and scan with the jaws open, then half closed. The position must go <b>up</b> as they close. A jump from 4095 to 0 on the way is fine for now, the final assembly takes care of it. Leave the jaws <b>all the way open</b> when you are done.</li>
 <li>No screw touches the servo or the jaws anywhere in the travel.</li>
 <li>With the pads on, the jaws open to about 73 mm.</li></ul>
 </div></section>
@@ -572,7 +573,7 @@ footer{font-size:15px;color:var(--soft)}footer p{max-width:90ch}
 
 <section class="band chap" id="final"><div class="in"><h2>8. Final assembly</h2>
 <p>The hand goes on the arm, then the wires, the computer and the first power-up.</p>
-<div class="warn"><b>Not test-built yet.</b> These steps come from the 3D model. In the model, every screw in this chapter can be reached with the whole hand already built.</div>
+<div class="warn"><b>The first arm is built and runs.</b> The wire hook and the notches came later and haven’t been printed yet, so check those steps as you go.</div>
 <div class="kit"><div><h3>What you need</h3><table>
 <tr><td>8</td><td>M3×10 button head<small>Wrist ears to the horns of servo 4</small></td></tr>
 <tr><td>1</td><td>Plain servo horn<small>Plug side of servo 4, no screw</small></td></tr></table></div>
@@ -632,12 +633,76 @@ footer{font-size:15px;color:var(--soft)}footer p{max-width:90ch}
 <ol><li>Hold the arm up and run <code>servo.py middle 1</code>. Turn the base slowly to one stop, then to the other, and press Enter. Type <b>yes</b> to store it.</li>
 <li>Do the same for joints <b>2, 3 and 4</b>. If a joint is stopped by the table or by another part of the arm, move that out of the way and start again.</li>
 <li><b>Joint 5</b> turns the hand. Set the hand straight, with the camera on top, and run <code>servo.py middle 5 --here</code>.</li>
-<li>Leave servo 6 as you set it in the gripper chapter.</li>
+<li><b>Gripper:</b> with the jaws all the way open, run <code>servo.py middle 6</code>. It stores that position as 500 and nothing moves.</li>
 <li><b>Unplug the 12 V for 10 seconds</b>, plug it in again and run <code>servo.py scan</code>. The middles must have stayed. <b>Don’t skip this.</b> On the first arm the shoulder ignored its goal and crept on towards its stop until it had been restarted.</li>
 <li>Only now let the motors move. Start with low speed and low torque limits, one joint at a time, with a hand near the power plug.</li></ol>
 <p>So far this has been done on servos 1, 2 and 3 of the first arm, and all three kept their middles after a power cut. Turned by hand, the base travelled about 352°, the shoulder 233° and the elbow 226°. If yours is far off, something is in the way.</p>
 <div class="warn"><b>Before any program moves the finished arm:</b> the same speed number does not mean the same speed on every servo. In our tests a speed of 400 moved servo 1 at about 35° a second and servo 3 at up to about 135°. Try each joint on its own first, and never send a speed or acceleration of 0, which can mean “as fast as possible”. Robonine’s software also expects its own reference pose, so it gets the joint angles wrong until the arm is calibrated for it.</div>
 <label class="done"><input type="checkbox" id="d-x3">Done</label></div></article>
+
+<article class="step" id="x4"><div>
+<h3>6. Measure this arm</h3>
+<p>No two arms come out quite the same. The control software won’t drive an arm until these two positions are stored. Stop <code>drive.py</code> first, because only one program can talk to the servos.</p>
+<ol><li><b>Folded:</b> fold the arm all the way down by hand, and the hand all the way up. Run <code>servo.py rest</code>. The motors stay off.</li>
+<li><b>Gripper closed:</b> take everything out from between the pads and keep your fingers away. Run <code>servo.py grip</code> and type <b>go</b>. The gripper closes slowly with a quarter of its force, stops when the pads meet, and opens again.</li>
+<li>Measure between the pads. They should now be 40 mm apart.</li></ol>
+<p>Both commands are new and have only been tried on a simulated servo so far. Keep a hand near the power plug the first time.</p>
+<label class="done"><input type="checkbox" id="d-x4">Done</label></div></article>
+</div></section>
+
+<section class="band chap" id="pi"><div class="in"><h2>9. Housing with a Raspberry Pi (optional)</h2>
+<p>One housing for the servo board, a Raspberry Pi 5 and the converter that feeds it. It takes the place of the whole electronics box from chapter 2, and one 12 V plug powers everything.</p>
+<div class="warn"><b>Not printed yet.</b> It was checked against the maker’s 3D model of the Pi 5 and its Active Cooler. The channel for the converter is drawn for a body of 46 × 27 × 14 mm, the round hole for a socket with an 11 mm thread, and the opening for a 13 × 19 mm switch. <b>Measure yours before you print.</b> The arm’s software doesn’t run on the Pi yet.</div>
+<div class="kit"><div><h3>Printed parts</h3><table>
+<tr><td>1</td><td>Housing floor</td></tr>
+<tr><td>1</td><td>Housing cover<small>Prints standing on its back wall</small></td></tr></table>
+<h3 style="margin-top:22px">Tools</h3><p>1.5 mm hex key, a small screwdriver for the green terminal, a multimeter.</p></div>
+<div><h3>Hardware</h3><table>
+<tr><td>2</td><td>M2×6 socket head<small>Servo board</small></td></tr>
+<tr><td>8</td><td>M2×8 socket head<small>4 for the Pi, 4 for the cover</small></td></tr>
+<tr><td>1</td><td>Raspberry Pi 5 with Active Cooler<small>And its microSD card</small></td></tr>
+<tr><td>1</td><td>Converter, 12 V to 5 V, 5 A<small>Bare wires in, USB-C plug out</small></td></tr>
+<tr><td>1</td><td>12 V socket, 5.5 × 2.1 mm<small>For panel mounting</small></td></tr>
+<tr><td>1</td><td>Rocker switch, 13 × 19 mm<small>At least 6 A</small></td></tr>
+<tr><td>2</td><td>Lever connector for 3 wires<small>For example Wago 221-413</small></td></tr>
+<tr><td>1</td><td>USB-A to USB-C cable, 30 cm<small>For data, not only for charging</small></td></tr></table></div></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="in">
+
+<article class="step" id="p1"><figure class="fig" id="fp1"><div class="pic"><img src="fp1.webp" alt="The servo board in front of the housing’s tall front wall, with two small screws."></div></figure>
+<div><h3>1. Servo board on the front wall</h3><p class="uses">Housing floor, servo board, 2 × M2×6</p>
+<ol><li><b>Put two wires into the green terminal first,</b> about 15 cm long, red in plus and black in minus. It is hard to reach later.</li>
+<li>Hold the board against its two posts, with its parts facing the open floor and its round 12 V socket near the top.</li>
+<li>Put in the two M2×6 at the bottom. They cut their own thread, so stop as soon as they are snug. The cover holds the board’s top edge later.</li>
+<li>Plug in the 30 cm wire to servo 1.</li></ol>
+<label class="done"><input type="checkbox" id="d-p1c">Done</label></div></article>
+
+<article class="step" id="p2"><figure class="fig" id="fp2"><div class="pic"><img src="fp2.webp" alt="The Pi with its cooler above four posts on the housing’s floor, with four small screws above it."></div></figure>
+<div><h3>2. Pi on the floor</h3><p class="uses">Pi 5 with cooler, 4 × M2×8</p>
+<ol><li>Fit the Active Cooler to the Pi and plug in its fan. <b>Leave the microSD card out for now.</b></li>
+<li>Lay the Pi on the four posts. Its USB sockets are on the same side as the servo board’s green terminal, and its power socket looks at the servo board.</li>
+<li>Put in the four M2×8 from above.</li></ol>
+<label class="done"><input type="checkbox" id="d-p2c">Done</label></div></article>
+
+<article class="step" id="p3"><div class="stack2"><figure class="fig" id="fp3"><div class="pic"><img src="fp3.webp" alt="The cover seen from its open front. The converter slides into its channel, the 12 V socket goes in from the side and the switch from the top."></div></figure><figure class="fig"><svg viewBox="0 0 560 480" role="img" aria-label="Wiring. The plus wire of the 12 volt socket goes to one lever connector, the minus wire to another. From the plus connector one wire goes straight to the converter and one through the motor switch to the plus side of the servo board. From the minus connector one wire goes to the servo board and one to the converter. The converter’s USB-C plug goes into the Pi."><rect x="10" y="20" width="64" height="372" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><text x="42.0" y="212.0" text-anchor="middle" font-size="17" font-weight="600" fill="currentColor">+</text><rect x="486" y="20" width="64" height="372" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><text x="518.0" y="212.0" text-anchor="middle" font-size="17" font-weight="600" fill="currentColor">−</text><rect x="200" y="20" width="170" height="62" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><text x="285.0" y="57.0" text-anchor="middle" font-size="17" font-weight="600" fill="currentColor">12 V socket</text><rect x="108" y="172" width="78" height="66" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><text x="147.0" y="202.0" text-anchor="middle" font-size="17" font-weight="600" fill="currentColor">Motor</text><text x="147.0" y="223.0" text-anchor="middle" font-size="14" fill="currentColor">switch</text><rect x="226" y="172" width="170" height="66" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><text x="311.0" y="202.0" text-anchor="middle" font-size="17" font-weight="600" fill="currentColor">Servo board</text><text x="311.0" y="223.0" text-anchor="middle" font-size="14" fill="currentColor">green terminal</text><rect x="200" y="330" width="170" height="62" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><text x="285.0" y="358.0" text-anchor="middle" font-size="17" font-weight="600" fill="currentColor">Converter</text><text x="285.0" y="379.0" text-anchor="middle" font-size="14" fill="currentColor">12 V to 5 V</text><rect x="200" y="418" width="170" height="48" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><text x="285.0" y="448.0" text-anchor="middle" font-size="17" font-weight="600" fill="currentColor">Raspberry Pi 5</text><path d="M200 51H74" fill="none" stroke="#d32621" stroke-width="3"/><path d="M74 205H108M186 205H226" fill="none" stroke="#d32621" stroke-width="3"/><path d="M200 361H74" fill="none" stroke="#d32621" stroke-width="3"/><path d="M370 51H486" fill="none" stroke="currentColor" stroke-width="3"/><path d="M396 205H486" fill="none" stroke="currentColor" stroke-width="3"/><path d="M370 361H486" fill="none" stroke="currentColor" stroke-width="3"/><path d="M285 392V418" fill="none" stroke="currentColor" stroke-width="3"/><text x="297" y="410" font-size="14" fill="currentColor">USB-C plug</text></svg><figcaption>Red is plus. The tall boxes left and right are the two lever connectors. Only the servo board goes through the switch.</figcaption></figure></div>
+<div><h3>3. Fill the cover and wire it</h3><p class="uses">Cover, converter, 12 V socket, switch, 2 lever connectors</p>
+<ol><li>Slide the converter into its channel from the open front. The housing’s front wall closes the channel later.</li>
+<li>Push the 12 V socket through the round hole and tighten its nut. Press the switch into its opening from the top.</li>
+<li>Wire it like the diagram. Use wire of 0.75 mm² (18 AWG) or thicker for the 12 V side.</li>
+<li><b>Measure before you connect the Pi or the servo board.</b> Plug in the 12 V: the two wires for the servo board must show +12 V with the switch on and nothing with it off. Unplug it again. Plus and minus swapped can destroy both boards.</li></ol>
+<label class="done"><input type="checkbox" id="d-p3c">Done</label></div></article>
+
+<article class="step" id="p4"><figure class="fig" id="fp4"><div class="pic"><img src="fp4.webp" alt="The cover above the housing floor, which sits behind the arm’s base, with four small screws around it."></div></figure>
+<div><h3>4. Close it and plug in</h3><p class="uses">4 × M2×8, USB cable, microSD card</p>
+<ol><li>Slide the floor down onto the base’s dovetail until it stands flat on the table.</li>
+<li>Plug the converter’s USB-C plug into the Pi and connect the servo board’s two wires.</li>
+<li>Press the strands of the servo wire into the slot at the cover’s front edge, one by one.</li>
+<li>Lower the cover. Put in four M2×8: one on each side near the arm, two at the back.</li>
+<li>Now push the <b>microSD card</b> in through its window, label down. Take it out again before you ever lift the cover.</li>
+<li>Join the servo board and the Pi with the short USB cable, and plug the camera into the Pi.</li></ol>
+<p><b>The switch on top turns off the motors only.</b> The Pi keeps running. The arm drops when you switch it off, so hold it. Before you pull the 12 V plug, shut the Pi down from its software.</p>
+<p>The converter can’t tell the Pi that it is good for 5 A, so the Pi holds its USB sockets back and shows a warning. The line <code>usb_max_current_enable=1</code> in the Pi’s <code>config.txt</code> lifts that limit.</p>
+<label class="done"><input type="checkbox" id="d-p4c">Done</label></div></article>
 </div></section>
 
 <section class="band last"><div class="in"><h2>Check the camera mount</h2>
@@ -673,7 +738,12 @@ const GRIP=[...GBASE,...GTOP,...JAWS,...PADS,...GEAR],WSCR=[...seq('s_w10_',1,11
 // p: [names, role, explode offset]; roles pick the colour. wires: [points, thickness, explode offset, label, label point, label shift]
 // view: close-up [x, y, z, half width]. clip: cut plane, keeps the side it points to
 const BASE=['cbase','cbotring','cspacer','cholder'],DOVES=['cdoveR','cdoveL'],CINS=seq('s_cins',1,12),D=(n)=>[0,n,0];
+const HP=(d)=>[[['pi5'],'pcb',d],[['piports'],'steel',d],[['picooler'],'ghost',d],[['pifan'],'dark',d]],HA=[['adapter2'],'pcb'],HB=[['s_ph6_1','s_ph6_2'],'steel'];
 const FIGS={
+ fp1:{up:UP,fwd:REAR,yaw:-38,pitch:26,slide:['Apart','Together'],p:[[['hfloor'],'new'],[['adapter2'],'pcb',[34,0,0]],[['s_ph6_1','s_ph6_2'],'steel',[62,0,0]]]},
+ fp2:{up:UP,fwd:REAR,yaw:-38,pitch:28,slide:['Apart','Together'],p:[[['hfloor'],'old'],HA,HB,...HP(D(36)),[seq('s_php_',1,4),'steel',D(66)]]},
+ fp3:{up:UP,fwd:FRONT,yaw:38,pitch:-14,slide:['Apart','In place'],p:[[['hcover'],'old'],[['hconv'],'new',[-56,0,0]],[['hjack'],'new',[0,0,30]],[['hswitch'],'new',D(30)]]},
+ fp4:{up:UP,fwd:REAR,yaw:-40,pitch:28,slide:['Apart','In place'],p:[[BASE,'old'],[DOVES,'dark'],[['sv1servo'],'dark'],[['hfloor'],'old'],HA,HB,...HP([0,0,0]),[seq('s_php_',1,4),'steel'],[['hconv'],'dark',D(64)],[['hcover'],'new',D(64)],[['hjack','hswitch'],'dark',D(64)],[['s_phb_1','s_phb_2'],'steel',[28,64,0]],[['s_phs_1'],'steel',[0,64,24]],[['s_phs_2'],'steel',[0,64,-24]]]},
  fz1:{up:UP,fwd:REAR,yaw:-28,pitch:38,view:[170.22,-82.35,0.05,24],p:[[['cholder'],'old'],[['sv1servo'],'dark']],wires:[['Board to servo 1',.9,0,'Wire to the box',10,[90,40]]]},
  fz2:{up:UP,fwd:FRONT,yaw:-6,pitch:52,view:[119.22,-88.35,0.05,24],p:[[['cholder'],'old'],[['sv1servo'],'dark']],wires:[['Servo 1 to 2',.9,0,'Wire to servo 2',3,[120,-40],'wire2']]},
  fz3:{up:UP,fwd:[0,0,1],yaw:22,pitch:18,view:[69,-19,28,27],p:[[WRIST,'new'],[UPPER,'old'],[['wristservo','fservo'],'dark'],[['fhornR'],'ghost'],[seq('s_w10_',4,11),'steel']],wires:[['Servo 4 to 5',.9,0,'Wire from servo 4',4,[40,-70]]]},

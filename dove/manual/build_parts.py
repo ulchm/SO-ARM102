@@ -3,7 +3,7 @@
 Usage: python3 build_parts.py   (run in custom/manual)
 Everything ends up in the camera arm's frame, in mm.
 """
-import base64, json, math, os, re, subprocess, tempfile
+import base64, json, math, os, re, subprocess, sys, tempfile
 import numpy as np
 
 def load(n):
@@ -138,6 +138,35 @@ def spin(n, ax, c, deg):
 spin('wristhorn', 0, (0, -17.3, 0), 45)
 for n, deg in (('fhornR', -26), ('fhornR2', 26), ('fhornR3', 15.7), ('fhornL3', 41.7)):
     spin(n, 2, (at.get(n, (0, np.eye(4)))[1] @ [69.3, -17.3, 0, 1])[:3], deg)
+# ---- housing with the Raspberry Pi: drawn in the world frame too, sizes from pi_housing_v1.py. The Pi and the bought parts are only blocks;
+# the Pi's are given as in its board drawing (x, y, z above the board's underside)
+sys.dont_write_bytecode = True; sys.path.insert(0, '../tools'); import pi_housing_v1 as ph
+far('hfloor', wapp(load('h_floor'))); far('hcover', wapp(load('h_cover')))
+def blocks(*bs, o=(ph.X0, ph.YP, ph.ZB)):
+    T = []
+    for x0, x1, y0, y1, z0, z1 in bs:
+        c = np.array([[x, y, z] for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)], float)
+        for q in ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)): T += [c[q[0]], c[q[1]], c[q[2]], c[q[0]], c[q[2]], c[q[3]]]
+    return wapp(np.array(T) + o)
+def tube(x0, x1, y, z, r, k=24):
+    a = np.linspace(0, 2 * np.pi, k + 1); P = [np.c_[np.full(k + 1, x), y + r * np.cos(a), z + r * np.sin(a)] for x in (x0, x1)]; T = []
+    for i in range(k): T += [P[0][i], P[1][i], P[1][i + 1], P[0][i], P[1][i + 1], P[0][i + 1], [x0, y, z], P[0][i], P[0][i + 1], [x1, y, z], P[1][i + 1], P[1][i]]
+    return np.array(T, float)
+far('pi5', blocks((0, 85, 0, 56, 0, 1.4), (7.1, 57.9, 50, 55, 1.4, 9.9)))
+far('piports', blocks((70.5, 88, 21.8, 36.3, 1.4, 17.5), (70.5, 88, 39.7, 54.2, 1.4, 17.5), (66.8, 88, 2.3, 18.2, 1.4, 14.6), (6.7, 15.7, -1.2, 6.1, 1.4, 4.6), (22.5, 29.1, -1.6, 6, 1.4, 4.7), (35.9, 42.5, -1.6, 6, 1.4, 4.7)))
+far('picard', blocks((-3, 12, 22.3, 34.2, -1.6, -.4)))
+fins = [(.3, 64.2, y, y + 1.1, 5.5, 12.5) for y in np.arange(6.5, 17, 2.4)]
+far('picooler', blocks((.3, 64.2, 6.5, 49.3, 3.6, 5.5), *fins)); far('pifan', blocks((27.5, 57.5, 18, 48, 5.5, 14)))
+w0 = (0, 0, 0); far('hconv', blocks((-ph.IN + .3, -ph.IN + .3 + ph.CONV[1], ph.WF + .3, ph.WF + .3 + ph.CONV[0], ph.zs + .3, ph.zs + .3 + ph.CONV[2]), o=w0))
+far('hjack', wapp(np.r_[tube(ph.OUT, ph.OUT + 2.5, 84, 14, 7), tube(ph.OUT - 14, ph.OUT, 84, 14, 5.4)]))
+far('hswitch', blocks((34 - 7.5, 34 + 7.5, 80 - 10.5, 80 + 10.5, ph.TOP, ph.TOP + 2), (34 - 6.3, 34 + 6.3, 80 - 9.5, 80 + 9.5, ph.TOP - 14, ph.TOP), (34 - 5, 34 + 5, 80 - 8, 80, ph.TOP + 2, ph.TOP + 4.5), o=w0))
+def put(n, mesh, R, t): m = np.eye(4); m[:3, :3] = R; m[:3, 3] = t; at[n] = (mesh, B @ m)
+m = np.eye(4); m[:3, 3] = ph.AX, 0, ph.AZ; n, M = at.get('adapter', ('adapter', np.eye(4))); at['adapter2'] = (n, B @ m @ np.linalg.inv(B) @ M)      # the servo board, moved into the housing
+back = [[1, 0, 0], [0, 0, 1], [0, -1, 0]]      # screw head to the back
+for i, s_ in enumerate((1, -1)):
+    put(f's_ph6_{i+1}', 'm2x6', back, (ph.AX + s_ * 14, 70.1, 17.5 + ph.AZ)); put(f's_phb_{i+1}', 'm2x8', back, (s_ * 30, ph.IB + 1, 4))
+    put(f's_phs_{i+1}', 'm2x8', [[0, 0, s_], [0, 1, 0], [-s_, 0, 0]], (s_ * (ph.IN + 1), 62.75, 40))
+for i, (x, y) in enumerate(ph.HOLES): put(f's_php_{i+1}', 'm2x8', np.eye(3), (x, y, ph.ZB + 1.4))
 out['wires'] = {k: np.round(wapp(np.array(w['points'], float)), 2).tolist() for k, w in json.load(open('../wires/wires.json')).items()}      # the same routes as the cables in the CAD
 for k, (n, m) in at.items(): out['at'][k] = [n, np.round(m, 6).T.ravel().tolist()]   # column-major
 open('site/parts.json', 'w').write(json.dumps(out, separators=(',', ':')) + '\n')
