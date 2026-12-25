@@ -24,6 +24,7 @@ A redesign of the follower arm from Robonine's [SO-ARM 102](https://github.com/r
 | Folder | What is in it |
 |---|---|
 | `base`, `lower-arm`, `upper-arm`, `wrist`, `gripper`, `camera-mount`, `board-holder` | One part group each: the SolidCraft design (`.sc`), a STEP file and print-ready STLs |
+| `pi-case` | Case for a Raspberry Pi 5 with its Active Cooler, joined to the electronics box by a new cap. Not printed yet, and not in the slicer project yet |
 | `calibration` | Tool for the hand camera: a clip that holds a focus card 200 mm in front of the lens, and a checker board for measuring the lens |
 | `dove-assembly.sc` | The whole arm put together |
 | `stock-assembly.sc` | The original arm, for comparison |
