@@ -30,10 +30,12 @@ def octo(y0, y1, z0, z1, c): return [[y0 + c, z0], [y1 - c, z0], [y1, z0 + c], [
 EL, WF = (73, 100), (-62.917, 133.055)
 INS, CLR, HEAD = 4.8, 3.4, 6.6          # insert hole (the maker's 4.4 + 0.4, they print small), M3 clearance, M3 button head recess
 OUT, FACE = 31, 20                     # elbow plate's outer face; joint face between body and elbow plate
+BACK = 21.2                            # elbow plate's face beside the lower arm (which ends at 20): 1.2 clear, was 1.0 on arm 1
 LAP = [(1.5, 144.5), (1.5, 121.5), (42, 144.5), (42, 121.5)]      # M3x10, elbow plate to body
 TIE = [(23.5, 144.5), (34.5, 144.5), (23.5, 121.5), (34.5, 121.5)]      # M3x16, left half to right half
 SERVO = {1: (-54.617, -30.169), -1: (-54.617, -33.917)}          # servo 4 case screws, y; z = 122.805 and 143.305
-HORN = {1: (18, 25.9), -1: (19.2, 26.5)}      # servo 3 horn face, screw head seat (|x|)
+HORN = {1: (18.2, 25.9), -1: (19.2, 26.5)}    # pad face on servo 3's horn, screw head seat (|x|). The plain horn's face is at 18: one print layer
+                                               # of play, so the plates can't squeeze the horns; that horn slides on its stub
 a0 = math.radians(41.72); ELB = [(73 + 7 * math.cos(a0 + i * math.pi / 2), 100 + 7 * math.sin(a0 + i * math.pi / 2)) for i in range(4)]
 # side view of the body: stock outline, so the folded stop (Z 117 on the lower arm) and the open stop (the nose at y 73) stay
 NOSE = [[43, 149], [48.3, 148.4], [53.3, 146.8], [58, 144.2], [62.3, 140.9], [66, 137], [72.4, 126.4]]
@@ -67,8 +69,8 @@ for s, n in ((1, 'right'), (-1, 'left')):
     else: prism('Servo panel recess', B, [[-60, 125.6], [-24, 125.6], [-24, 140.5], [-60, 140.5]], 15, 17.8, 'cut')
     prism('Middle window ' + n, B, octo(8.5, 36.5, 127.5, 138.5, 3), 15, 21, 'cut')
     cmd('solid.chamfer', edges=[[s * 20, -58.7, 120.4], [s * 20, -58.7, 145.7], [s * 20, -20, 149], [s * 20, -20, 117], [s * 10, -36, 149], [s * 10, -36, 117], [s * 2.5, 19.7, 140], [s * 2.5, 19.7, 126], [s * 7, 46, 140], [s * 7, 46, 126]], distance=.8, name='Body edges ' + n)
-    # ---- elbow plate: lies on the body's face (|x| 20), steps back to |x| 21 beside the lower arm
-    prism('Plate ' + n, P, PLATE, 21, OUT, 'new'); cyl('Elbow disc ' + n, P, *EL, 21, OUT, 2 * R, 'join')
+    # ---- elbow plate: lies on the body's face (|x| 20), steps back to |x| 21.2 beside the lower arm
+    prism('Plate ' + n, P, PLATE, BACK, OUT, 'new'); cyl('Elbow disc ' + n, P, *EL, BACK, OUT, 2 * R, 'join')
     cmd('solid.fillet', edges=[[s * 25.3, Y1, 149]], radius=28, name='Plate back curve ' + n); cmd('solid.fillet', edges=[[s * 25.3, Y2, 117]], radius=18, name='Plate inner curve ' + n)
     cmd('solid.chamfer', edges=[[s * OUT, 25, 149]], distance=1, name='Plate edges ' + n)
     prism('Lap pad ' + n, P, [[-10, 117], [60, 117], [63.7, 117.7], [67.2, 119.5], [69.6, 122.1], [72, 124.5]] + [[y - .3 * (y > 50), z - .3 * (y > 45)] for y, z in NOSE[::-1]] + [[-10, 149]], FACE, 21.5)

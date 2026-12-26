@@ -1,10 +1,12 @@
 #!/bin/bash
 # Renders the still picture of every figure (site/<id>.webp), in a few browsers side by side, and closes them again.
-export S=$(mktemp -d) N=4; cd "$(dirname "$0")/site"
+# Give picture ids to render only those: ./stills.sh fp5 fp6
+export S=$(mktemp -d) N=4 ONLY="$*"; cd "$(dirname "$0")/site"
 python3 -m http.server 8932 --bind 127.0.0.1 >/dev/null 2>&1 & H=$!
 python3 - <<'P'
 import os
-t=open('index.html').read();n=int(os.environ['N'])
+t=open('index.html').read();n=int(os.environ['N']);only=os.environ['ONLY'].split()
+if only: t=t.replace('Object.keys(FIGS).filter',repr(only)+'.filter',1)
 for k in range(n):
     head=f"<head><script>window.STILLS=[{k},{n}];window.requestAnimationFrame=f=>setTimeout(f,0)</script>"
     grab="""<script>addEventListener('load',()=>{let n=0;const t=setInterval(()=>{const c=[...document.querySelectorAll('.pic canvas')];if(!c.length||c.length!==n){n=c.length;return}clearInterval(t);

@@ -15,7 +15,7 @@ h = stl(f'{M}/l_half.stl'); O['lower half +x'] = h; O['lower half -x'] = np.c_[-
 for n in ('w_body', 'w_cover'): O[n] = wrist(stl(f'{M}/{n}.stl'))
 for n in ('arm', 'plate', 'tray', 'clamp'): O['camera ' + n] = cam(stl(f'{M}/{n}.stl'))
 for n in ('servo2-shoulder', 'servo3-elbow', 'servo4-wristflex', 'servo5-wristroll'): O[n] = stl(f'{R}/{n}.stl')
-for n in ('c_base', 'c_botring', 'c_spacer', 'c_holder', 'b_holder', 'b_cap', 'b_bar'): O[n] = stl(f'{M}/{n}.stl')
+for n in ('c_base', 'c_botring', 'c_spacer', 'c_holder', 'h_floor', 'h_cover'): O[n] = stl(f'{M}/{n}.stl')
 O['servo1'] = stl(f'{M}/a_s1case.stl')
 rng = np.random.default_rng(0)
 def samp(v, d):

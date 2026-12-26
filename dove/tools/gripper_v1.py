@@ -134,25 +134,26 @@ for i, (x, y) in enumerate(((7, 24), (0, 31), (-7, 24), (0, 17))): cyl(f'Set scr
 # ---- bearing washer, two of them
 cyl('Washer disc', 'Bearing washer', [0, BY, 10], Zp, 7.8, 1, 'new'); cyl('Washer hole', 'Bearing washer', [0, BY, 9], Zp, CLR, 3)
 
-# ---- TPU pad, prints standing on its tip (Z 88.5 down): the grip face gets the rough layer lines, not the smooth bed, and the pocket and the end of the long V have no roof over air.
-# Two V grooves, 16 wide and 4 deep, hold round handles both ways; their flanks are sawtooth, the flats around them diced.
+# ---- TPU pad, prints lying on its grip face (X 36.5 down), so the rim, the snap ridge and the boss all grow upwards. Nothing on the grip face
+# is flatter than 45 degrees, so TPU has nothing to bridge. (Standing on end it was 38 mm tall on 150 mm2, with the boss starting in the air.)
+# Two V grooves, 9 wide and 4.5 deep, hold round handles both ways; a herringbone tread fills the flats, in long ridges rather than loose cubes.
 T = 'TPU pad'; FACE = 36.5      # the jaw's face is at X 42
 prism('Pad block', T, tip(2.1, 50, 88.5), YZ(FACE), 44.8 - FACE, 'new')
 prism('Pad tip pocket', T, tip(.1, 40, 86.6), YZ(42), 4, 'cut')
 prism('Pad ridge tool', 'Ridge', tip(1, 50, 87.5), YZ(43.5), 1, 'new'); prism('Pad ridge core', 'Ridge', tip(-.4, 40, 86.1), YZ(43), 2, 'cut')
 cmd('solid.combine', target=T, tools=['Ridge'], operation='join', name='Pad snap ridge')
 cyl('Pad boss', T, [41.5, 24, 60], Xp, 10.6, 3.5, 'join')
-def vee(at):        # (across, X) outline of a toothed V: each tooth goes 1.2 in and 1.5 down, then 0.8 in and 0.5 up
-    side = [(8, FACE)] + [q for i in range(4) for q in ((6.8 - 2 * i, FACE + 1.5 + i), (6 - 2 * i, FACE + 1 + i))]
-    side[-1] = (0, FACE + 4)
-    pts = [(9, FACE - 1), (9, FACE)] + side
-    return [[at + u, x] for u, x in pts] + [[at - u, x] for u, x in pts[-2::-1]]
-prism('Grip V across', T, [[z, x] for z, x in vee(74)], ZX(0), 50, 'cut')                                    # for a handle standing upright
-prism('Grip V along', T, vee(24), dict(origin=[0, 0, 45], x_dir=[0, 1, 0], y_dir=[1, 0, 0]), -37, 'cut')     # for a handle pointing ahead; ends before the tip
-notch = lambda at: [[at - .9, FACE - .1], [at, FACE + 1], [at + .9, FACE - .1]]
-for i, z in enumerate((52.5, 55.5, 58.5, 61.5, 64, 84, 86.5)): prism(f'Grip notch across {i+1}', T, notch(z), ZX(0), 50, 'cut')
-for i, y in enumerate((-16.4, -13.4, -10.4, 10.4, 13.4, 16.4)): prism(f'Grip notch along {i+1}', T, notch(24 + y), dict(origin=[0, 0, 45], x_dir=[0, 1, 0], y_dir=[1, 0, 0]), -50, 'cut')
+DOWN = lambda y, z, a: dict(origin=[0, y, z], x_dir=[0, math.cos(a), math.sin(a)], y_dir=[1, 0, 0])      # sketch (across, X), extrudes along (0, sin a, -cos a)
+vee = lambda at: [[at - 5.5, FACE - 1], [at, FACE + 4.5], [at + 5.5, FACE - 1]]
+prism('Grip groove across', T, [[z, x] for z, x in vee(74)], ZX(0), 50, 'cut')                    # for a handle standing upright
+prism('Grip groove along', T, vee(24), DOWN(0, 45, 0), -37, 'cut')                                # for a handle pointing ahead; ends before the tip
+notch = [[-1, FACE - .1], [0, FACE + .9], [1, FACE - .1]]
+for i, z in enumerate((83.4, 86)): prism(f'Tip notch {i+1}', T, [[z + u, x] for u, x in notch], ZX(0), 50, 'cut')
+for i in range(8):       # from the long groove outwards and towards the tip, 3.2 apart
+    z = 37.5 + i * 3.2 * math.sqrt(2)
+    prism(f'Tread R{i+1}', T, notch, DOWN(27, z, math.radians(135)), 26, 'cut'); prism(f'Tread L{i+1}', T, notch, DOWN(21, z, math.radians(-135)), 26, 'cut')
 cyl('Pad head recess', T, [FACE - 1, 24, 60], Xp, 6.4, 44 - FACE); cyl('Pad screw clearance', T, [FACE - 1, 24, 60], Xp, 3.6, 12)
+box('Head bridge 1', T, [43, 22.2, 57.5], [43.2, 25.8, 62.5], 'cut'); box('Head bridge 2', T, [43, 22.2, 58.2], [43.4, 25.8, 61.8], 'cut')      # so the hole prints over the head recess
 for b, c in ((F,'#2f353d'),(K,'#c8452f'),(J,'#c8452f'),(R,'#2f353d'),(G,'#c8452f'),('Bearing washer','#c8452f'),(T,'#3b82c4')): cmd('appearance.assign', bodies=[b], color=c)
 
 # ---- bearing MF106ZZ, flange against the frame so the racks drop straight in past it

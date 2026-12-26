@@ -8,7 +8,7 @@ A redesign of the follower arm from Robonine's [SO-ARM 102](https://github.com/r
 
 **Status: version 1 is done.** One arm was built. It moved under power on all six joints, and picked up screws and sorted them by length into two bins.
 
-**Version 2 is what you find here now, and it is being printed.** It has a gripper with bigger teeth and grooved pads, M2x8 screws at the last two servos, more room for the servo plugs, a wrist whose wire runs through the middle of the joint, and no zip ties. The changed parts are checked in the 3D model but not test-built yet. Strength and wear over time are still to be proven.
+**Version 2 is what you find here now, and it is being printed.** It has a gripper with bigger teeth and grooved pads, M2 socket head screws at the last two servos, more room for the servo plugs, a wrist whose wire runs through the middle of the joint, and no zip ties. The changed parts are checked in the 3D model but not test-built yet. Strength and wear over time are still to be proven.
 
 ## What is different
 
@@ -25,12 +25,13 @@ A redesign of the follower arm from Robonine's [SO-ARM 102](https://github.com/r
 
 | Folder | What is in it |
 |---|---|
-| `base`, `lower-arm`, `upper-arm`, `wrist`, `gripper`, `camera-mount`, `board-holder` | One part group each: the SolidCraft design (`.sc`), a STEP file and print-ready STLs |
-| `pi-housing` | One housing for the servo board, a Raspberry Pi 5 with its Active Cooler and a 12 V to 5 V converter, all fed by one 12 V plug. It takes the place of `board-holder`. Optional, and not printed yet |
+| `base`, `lower-arm`, `upper-arm`, `wrist`, `gripper`, `camera-mount` | One part group each: the SolidCraft design (`.sc`), a STEP file and print-ready STLs |
+| `pi-housing` | The housing behind the tower: servo board, a Raspberry Pi 5 with its Active Cooler and a 12 V to 5 V converter, all fed by one 12 V plug. The Pi and the converter can be left out. Not printed yet: measure your converter, socket and switch first |
+| `board-holder` | The small box it replaced. No longer in the manual or the slicer project |
 | `calibration` | Tool for the hand camera: a clip that holds a focus card 200 mm in front of the lens, and a checker board for measuring the lens |
 | `dove-assembly.sc` | The whole arm put together |
 | `stock-assembly.sc` | The original arm, for comparison |
-| `robo-arm-dove.3mf` | OrcaSlicer project on eight plates: four of ASA-GF that stay 50 mm clear of the edge of a 300 mm bed, one of TPU, the dove inlays (another colour), the calibration tool and the Raspberry Pi housing. The plain `board-holder` box is not on a plate; for an arm without a Pi, add its STLs yourself |
+| `robo-arm-dove.3mf` | OrcaSlicer project on eight plates: four of ASA-GF that stay 50 mm clear of the edge of a 300 mm bed, one of TPU, the dove inlays (another colour), the calibration tool and the housing |
 | `manual` | Source of the [live assembly instructions](https://claude.ai/artifact/ScXRMfkhV5rRRDY7zNgbyC). To view it offline, run `python3 -m http.server` in `manual/site` and open it in a browser. |
 | `wires` | Wire routes and a script that measures their clearance |
 | `tools` | Scripts that generate the parts and the slicer plates |
@@ -41,20 +42,22 @@ In `camera-mount`, print `camera-arm-v4.stl` and `gripper-plate.stl`. The older 
 
 | Count | Part |
 |---:|---|
-| 51 | M3 heat-set insert, 5 mm wide, 4 mm long |
+| 49 | M3 heat-set insert, 5 mm wide, 4 mm long |
 | 57 | M3x10 button head screw |
 | 22 | M3x16 button head screw |
-| 4 | M3x8 button head screw |
-| 28 | M2x6 socket head screw, servos 1 to 4 |
-| 11 | M2x8 socket head screw, servos 5 and 6 |
+| 2 | M3x8 button head screw |
+| 6 | M3x6 button head screw, centre of the horns |
+| 28 | M2x5 socket head screw, servos 1 to 4 |
+| 13 | M2x6 socket head screw, servos 5 and 6, servo board |
+| 8 | M2x8 socket head screw, housing |
 | 4 | M3x4 set screw |
 | 1 | Bearing 6812 |
 | 2 | Flanged bearing MF106ZZ |
 | 2 | Steel rod, 6 x 125 mm |
 
-The Raspberry Pi housing needs 2 M2x6 and 8 M2x8 socket head screws, a converter (12 V to 5 V, 5 A, USB-C plug), a 12 V panel socket, a rocker switch, two 3-wire lever connectors and a 30 cm USB-A to USB-C cable. With it, leave out 2 inserts and 2 M3x8.
+The housing also holds a Waveshare Bus Servo Adapter (A), a Raspberry Pi 5 with its Active Cooler, a converter (12 V to 5 V, 5 A, USB-C plug), a 12 V panel socket (5.5 x 2.1 mm), a rocker switch for the motors (13 x 19 mm) and two 3-wire lever connectors. Once the software runs on the Pi, add a 30 cm USB-A to USB-C cable.
 
-The servos are the stock follower set: STS3235 for joints 1 and 4, STS3250 for 2 and 3, STS3215 (12 V) for 5 and 6. Horn screws come with the servos. The 2x6 Phillips screws from the servo kits are not used.
+The servos are the stock follower set: STS3235 for joints 1 and 4, STS3250 for 2 and 3, STS3215 (12 V) for 5 and 6. None of the screws from the servo kits are used, only the horns and the 15 cm wires.
 
 ## Printing
 

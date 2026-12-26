@@ -88,12 +88,12 @@ for c in cmds:
     elif comp == 'Gear':        # turned to mesh with the racks; horn and set screws turn with it
         for n in ('gear', 'ghorn', 's_gset'): at[n] = (n, A @ m @ np.linalg.inv(A))
     elif i == '2': at[short[comp] + '2'] = (short[comp], A @ m @ np.linalg.inv(A))
-# ---- arms and board holder: drawn in the world frame of the assembly. Far from the camera arm, so each mesh is stored round its own middle
+# ---- arms: drawn in the world frame of the assembly. Far from the camera arm, so each mesh is stored round its own middle
 B = np.array([[0, 1, 0, 132.217], [0, 0, 1, -150.35], [1, 0, 0, .048], [0, 0, 0, 1.]])       # world -> arm frame
 wapp = lambda v: v @ B[:3, :3].T + B[:3, 3]
 def far(n, v, grid=.02):
     c = np.round((v.min(0) + v.max(0)) / 2, 2); out['mesh'][n] = pack(v - c, grid); m = np.eye(4); m[:3, 3] = c; at[n] = (n, m)
-for n, f in (('ubodyR', 'u_bodyR'), ('ubodyL', 'u_bodyL'), ('uplateR', 'u_plateR'), ('uplateL', 'u_plateL'), ('lhalf', 'l_half'), ('bholder', 'b_holder'), ('bbar', 'b_bar'), ('bcap', 'b_cap')): far(n, wapp(load(f)))
+for n, f in (('ubodyR', 'u_bodyR'), ('ubodyL', 'u_bodyL'), ('uplateR', 'u_plateR'), ('uplateL', 'u_plateL'), ('lhalf', 'l_half')): far(n, wapp(load(f)))
 half = np.array([[-1, 0, 0, 0], [0, -1, 0, 33], [0, 0, 1, 0], [0, 0, 0, 1.]])      # second lower arm half: turned 180 deg about z
 at['lhalf2'] = ('lhalf', B @ half @ np.linalg.inv(B) @ at['lhalf'][1])
 v = load('m2x6') - [18, -54.62, 122.81]; out['mesh']['m2x6'] = pack(np.c_[v[:, 1], v[:, 2], v[:, 0]], .02)      # head seat at the origin, head along z
@@ -101,7 +101,7 @@ v = np.c_[v[:, 1], v[:, 2], v[:, 0]]; v[:, 2] -= 2 * (v[:, 2] < -3); out['mesh']
 for i, (x, y, z) in enumerate([(-59, -10.25, 8.3), (-59, 10.25, 8.3), (-21.4, -10.25, 8.3), (-21.4, 10.25, 8.3)]): at[f's_wm2_{i+1}'] = ('m2x8', W @ (XM if i < 2 else XP)(x, y, z))      # servo 5
 for i, (y, z) in enumerate([(15.45, 10.25), (15.45, -10.25), (-9, 10.25), (-9, -10.25)]): at[f's_pm2_{i+1}'] = ('m2x8', XP(-8.8, y, z))      # servo 6 to the gripper plate
 KIND = (('insert', 'ins', 'insert'), ('M3x10', 'm10_', 'm3x10'), ('M3x8', 'm8_', 'm3x8'), ('M3x16', 'm16_', 'm3x16'), ('M2x6', 'm2_', 'm2x6'))
-for pre, f in (('u', 'upper_hardware'), ('l', 'lower_hardware'), ('b', 'board_hardware'), ('c', 'base_hardware')):
+for pre, f in (('u', 'upper_hardware'), ('l', 'lower_hardware'), ('c', 'base_hardware')):
     for name, t in json.load(open(f'mesh/{f}.json')):
         for key, short_, mesh in KIND:
             if key in name: at[f's_{pre}{short_}' + name.rsplit(':', 1)[1]] = (mesh, B @ np.array(t).T)
