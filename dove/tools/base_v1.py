@@ -138,7 +138,9 @@ for s, n, face, st in ((1, 'R', 19.3, 26.4), (-1, 'L', 18.1, 25.5)):
     cyl('Horn centre screw ' + n, H, [s * 17, -40, 100], ax, 7.4, 6); cyl('Horn centre ' + n, H, [s * 17, -40, 100], ax, 4, 20)
     for i, (y, z) in enumerate(((-33, 100), (-40, 107), (-47, 100), (-40, 93))):
         cyl(f'Shoulder screw {n}{i+1}', H, [s * 17, y, z], ax, CLR, 12); cyl(f'Shoulder head {n}{i+1}', H, [s * st, y, z], ax, HEAD, 9)
-# dove on both outer faces: beak to the front, tips rounded to 0.4, inlay 0.15 smaller all round, eye left standing
+# dove on both outer faces: beak to the front, tips rounded to 0.4, eye left standing. The inlay is FIT smaller all round and its eye hole EYE
+# wider than the post (0.15 and 0.3 did not go in: small holes print about 0.4 under). Its first layer, the visible side, is FOOT smaller again,
+# because it gets squashed outwards on the bed.
 def dense(P, step=.12):
     o = []
     for (a, b), (c, d) in zip(P, P[1:] + P[:1]):
@@ -166,10 +168,11 @@ def thin(P, tol=.008):
     return [q for i, q in enumerate(o) if math.dist(q, o[i-1]) > .02]
 art = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'art', 'dove.json')))
 DW, DY, DZ, DEEP, THICK = 58, -37.5, 48.5, 1.4, 1.2                      # width, front end, lowest point, pocket and inlay depth
+FIT, EYE, FOOT, LAYER1 = .35, .9, .15, .25
 u0, u1, v0 = min(q[0] for q in art['outline']), max(q[0] for q in art['outline']), min(q[1] for q in art['outline']); k = DW / (u1 - u0)
 dove = [(DY + (u - u0) * k, DZ + (v - v0) * k) for u, v in art['outline']]
 if sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(dove, dove[1:] + dove[:1])) < 0: dove = dove[::-1]
-pocket = offset(offset(dove, -.4), .4); inlay = offset(offset(dove, -.55), .4)
+pocket = offset(offset(dove, -.4), .4); inlay, face = (offset(offset(dove, -.4 - q), .4) for q in (FIT, FIT + FOOT))
 def turn(i): a, b, c = dove[i-1], dove[i], dove[(i+1) % len(dove)]; return (math.atan2(c[1] - b[1], c[0] - b[0]) - math.atan2(b[1] - a[1], b[0] - a[0]) + math.pi) % (2 * math.pi) - math.pi
 notches = [dove[i] for i in range(len(dove)) if turn(i) < -.6]             # points of the pocket wall that stick into the inlay
 ey, ez, er = DY + (art['eye'][0] - u0) * k, DZ + (art['eye'][1] - v0) * k, art['eye'][2] * k
@@ -178,9 +181,13 @@ for s, n, name in ((1, 'R', 'Dove inlay right'), (-1, 'L', 'Dove inlay left')):
     prism('Dove tool ' + n, 'Dove tool ' + n, pocket, YZ(f if s > 0 else -XO - 1), DEEP + 1, 'new')
     cyl('Dove eye ' + n, 'Dove tool ' + n, [s * (f - 1), ey, ez], [s, 0, 0], round(2 * er, 3), 5)
     cmd('solid.combine', target=H, tools=['Dove tool ' + n], operation='cut', name='Dove pocket ' + n)
-    prism(name, name, inlay, YZ(f if s > 0 else -f - THICK), THICK, 'new')
-    for i, (y, z) in enumerate(notches): cyl(f'{name} notch {i+1}', name, [s * (f - 1), y, z], [s, 0, 0], .36, 5)
-    cyl(name + ' eye', name, [s * (f - 1), ey, ez], [s, 0, 0], round(2 * er + .3, 3), 5)
+    top = f + THICK - LAYER1                              # the visible layer starts here
+    prism(name, name, inlay, YZ(f if s > 0 else -top), THICK - LAYER1, 'new'); prism(name + ' face', name, face, YZ(top if s > 0 else -f - THICK), LAYER1)
+    for i, (y, z) in enumerate(notches):
+        cyl(f'{name} notch {i+1}', name, [s * (f - 1), y, z], [s, 0, 0], round(2 * FIT + .06, 3), 5)
+        cyl(f'{name} face notch {i+1}', name, [s * top, y, z], [s, 0, 0], round(2 * (FIT + FOOT) + .06, 3), 5)
+    cyl(name + ' eye', name, [s * (f - 1), ey, ez], [s, 0, 0], round(2 * er + EYE, 3), 5)
+    cyl(name + ' face eye', name, [s * top, ey, ez], [s, 0, 0], round(2 * er + EYE + 2 * FOOT, 3), 5)
 # wires: no zip ties. A notch with a narrow mouth in the top of the wall; the three wires are pressed in one at a time and stay below the edge,
 # clear of the lower arm. Front: servo 1 to 2, in the wall ahead of servo 1. Back: from the adapter board.
 def wire_notch(name, x, y, top, seat):      # mouth 2.6, seat 4.4 wide and 4 high

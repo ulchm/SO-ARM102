@@ -28,10 +28,10 @@ A redesign of the follower arm from Robonine's [SO-ARM 102](https://github.com/r
 | `base`, `lower-arm`, `upper-arm`, `wrist`, `gripper`, `camera-mount` | One part group each: the SolidCraft design (`.sc`), a STEP file and print-ready STLs |
 | `pi-housing` | The housing behind the tower: servo board, a Raspberry Pi 5 with its Active Cooler and a 12 V to 5 V converter, all fed by one 12 V plug. The Pi and the converter can be left out. Not printed yet: measure your converter, socket and switch first |
 | `board-holder` | The small box it replaced. No longer in the manual or the slicer project |
-| `calibration` | Tool for the hand camera: a clip that holds a focus card 200 mm in front of the lens, and a checker board for measuring the lens |
+| `calibration` | Tool for the hand camera: a clip that holds a focus card 200 mm in front of the lens, and a checker board for measuring the lens. Optional, and not in the slicer project: load the STLs yourself |
 | `dove-assembly.sc` | The whole arm put together |
 | `stock-assembly.sc` | The original arm, for comparison |
-| `robo-arm-dove.3mf` | OrcaSlicer project on eight plates: four of ASA-GF that stay 50 mm clear of the edge of a 300 mm bed, one of TPU, the dove inlays (another colour), the calibration tool and the housing |
+| `robo-arm-dove.3mf` | OrcaSlicer project on seven plates: four of ASA-GF that stay 50 mm clear of the edge of a 300 mm bed, one of TPU, the dove inlays (ABS, another colour) and the housing |
 | `manual` | Source of the [live assembly instructions](https://claude.ai/artifact/ScXRMfkhV5rRRDY7zNgbyC). To view it offline, run `python3 -m http.server` in `manual/site` and open it in a browser. |
 | `wires` | Wire routes and a script that measures their clearance |
 | `tools` | Scripts that generate the parts and the slicer plates |
@@ -69,7 +69,7 @@ Drawn for ASA-GF on a 0.4 mm nozzle with 0.2 mm layers.
 | Gear and gear racks | 4 | 100 % |
 | TPU pads, calibration tool | 4 | 40 % grid |
 
-The Calibration Tool plate needs two colours. Start with a light filament. The printer pauses at 2.65 mm; change to a dark one there for the pattern.
+The focus card and checker board of the calibration tool need two colours. Start with a light filament, add a pause at 2.65 mm in the slicer, and change to a dark one there for the pattern.
 
 Insert holes are drawn at 4.8 mm, because holes this size print about 0.4 mm small in this material. The first parts had 4.4 mm holes, and the inserts did not sit in them.
 
